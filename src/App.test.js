@@ -1,0 +1,83 @@
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import App from './App';
+
+const mockMatchMedia = (reduce) => {
+  window.matchMedia = (query) => ({
+    matches: reduce && query.includes('prefers-reduced-motion'),
+    media: query,
+    addListener() {},
+    removeListener() {},
+    addEventListener() {},
+    removeEventListener() {},
+  });
+};
+
+beforeAll(() => {
+  // jsdom no implementa IntersectionObserver (usado por la navegación activa).
+  window.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+  window.scrollTo = () => {};
+});
+
+beforeEach(() => mockMatchMedia(false));
+
+test('renderiza el hero con nombre y CTAs principales', () => {
+  render(<App />);
+  expect(screen.getByRole('heading', { level: 1, name: /Fabián Valencia Cruz/i })).toBeInTheDocument();
+  expect(screen.getAllByText(/Ver CV en Vivo/i).length).toBeGreaterThan(0);
+  expect(screen.getAllByText(/Descargar CV/i).length).toBeGreaterThan(0);
+});
+
+test('el motor Z-Axis registra las 6 secciones y deja las capas fijas fuera del stage', () => {
+  const { container } = render(<App />);
+  const stage = container.querySelector('.z-stage');
+  expect(stage).toBeInTheDocument();
+  expect(stage.querySelectorAll('[data-z-section]')).toHaveLength(6);
+  expect(stage.querySelector('header.fixed')).toBeNull(); // el header fijo no está dentro del stage 3D
+  expect(container.querySelector('header.fixed')).toBeInTheDocument();
+  expect(stage.hasAttribute('data-z-static')).toBe(false);
+});
+
+test('con prefers-reduced-motion el motor queda estático', () => {
+  mockMatchMedia(true);
+  const { container } = render(<App />);
+  expect(container.querySelector('.z-stage')).toHaveAttribute('data-z-static', 'true');
+});
+
+test('navbar: exactamente 3 controles (Aa en ciclo, bandera de idioma y tema)', async () => {
+  const { container } = render(<App />);
+  const header = container.querySelector('header.fixed');
+  const sizeBtn = within(header).getAllByRole('button', { name: /Tamaño de texto/i })[0];
+  const langBtn = within(header).getAllByRole('button', { name: /Cambiar a inglés/i })[0];
+  expect(within(header).getAllByRole('button', { name: /tema/i }).length).toBeGreaterThan(0);
+  // 3 controles de preferencias + el botón hamburguesa (solo visible en móvil/tablet)
+  expect(header.querySelectorAll('button')).toHaveLength(4);
+
+  // Mediano → Grande → Pequeño → Mediano
+  const sizes = [];
+  for (let i = 0; i < 3; i += 1) {
+    fireEvent.click(sizeBtn);
+    // eslint-disable-next-line no-await-in-loop
+    await waitFor(() => expect(document.documentElement.dataset.fontSize).not.toBe(sizes[sizes.length - 1] ?? 'md'));
+    sizes.push(document.documentElement.dataset.fontSize);
+  }
+  expect(sizes).toEqual(['lg', 'sm', 'md']);
+
+  fireEvent.click(langBtn);
+  await waitFor(() => expect(document.documentElement.lang).toBe('en'));
+  expect(screen.getByRole('heading', { level: 1 }).previousSibling.textContent).toMatch(/Hi, I'm/);
+  fireEvent.click(within(header).getAllByRole('button', { name: /Switch to Spanish/i })[0]);
+  await waitFor(() => expect(document.documentElement.lang).toBe('es'));
+});
+
+test('proyectos paginados y sin etiqueta "Destacado"', () => {
+  const { container } = render(<App />);
+  const cards = container.querySelectorAll('#proyectos ul.grid > li');
+  expect(cards.length).toBeGreaterThan(0);
+  expect(cards.length).toBeLessThanOrEqual(6);
+  expect(container.querySelector('#proyectos').textContent).not.toMatch(/Destacado|Featured/);
+  expect(screen.getByRole('navigation', { name: /Paginación de proyectos/i })).toBeInTheDocument();
+});

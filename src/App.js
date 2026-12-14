@@ -1,0 +1,51 @@
+import React from 'react';
+import { MotionConfig } from 'framer-motion';
+import Navbar from './components/Navbar';
+import HomeSection from './components/HomeSection';
+import AboutMeSection from './components/AboutMeSection';
+import ExperienceSection from './components/ExperienceSection';
+import ProjectsSection from './components/ProjectsSection';
+import KnowledgeToolsSection from './components/KnowledgeToolsSection';
+import ContactSection from './components/ContactSection';
+import Footer from './components/Footer';
+import BackgroundWrapper from './components/BackgroundWrapper';
+import SocialIcons from './components/SocialIcons';
+import CVViewerModal from './components/cv/CVViewerModal';
+import ZAxisStage from './components/ZAxisStage';
+import { AppProvider } from './context/AppContext';
+import useAuthorInteractions from './hooks/useAuthorInteractions';
+import './i18n';
+
+/**
+ * Scroll nativo + motor Z-Axis (ZAxisStage). Las capas `position: fixed` (Navbar, SocialIcons,
+ * CVViewerModal y los modales en portal) quedan fuera del stage transformado en 3D.
+ */
+/** Micro-interacciones globales (aura y spotlight de bordes; sin movimiento de elementos). */
+const AuthorInteractions = () => {
+  useAuthorInteractions();
+  return null;
+};
+
+const App = () => (
+  <AppProvider>
+    <AuthorInteractions />
+    <MotionConfig reducedMotion="user">
+      <BackgroundWrapper>
+        <Navbar />
+        <SocialIcons />
+        <ZAxisStage id="main" className="lg:px-16 xl:px-20">
+          <HomeSection />
+          <ProjectsSection />
+          <ExperienceSection />
+          <KnowledgeToolsSection />
+          <AboutMeSection />
+          <ContactSection />
+        </ZAxisStage>
+        <Footer />
+        <CVViewerModal />
+      </BackgroundWrapper>
+    </MotionConfig>
+  </AppProvider>
+);
+
+export default App;

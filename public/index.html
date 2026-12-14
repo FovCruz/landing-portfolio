@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="description"
+    content="Fabián Valencia Cruz — Ingeniero en Computación e Informática. Arquitectura cloud, desarrollo Full-Stack, automatización RPA & IA y continuidad operacional de sistemas críticos." />
+  <meta property="og:title" content="Fabián Valencia Cruz — Cloud, Full-Stack & Automatización IA" />
+  <meta property="og:description"
+    content="Ingeniero Informático · Arquitectura Cloud, Full-Stack & Automatización IA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fcruz.vercel.app/" />
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  <title>Fabián Valencia Cruz — Cloud, Full-Stack & Automatización IA</title>
+
+  <!-- Aplica tema (oscuro por defecto) y tamaño de fuente antes del primer render para evitar parpadeos -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = 'dark', font = 'md', lang = 'es';
+      try {
+        theme = localStorage.getItem('pref-theme') || 'dark';
+        font = localStorage.getItem('pref-font') || 'md';
+        lang = localStorage.getItem('pref-lang') || 'es';
+      } catch (e) { }
+      root.classList.remove('dark', 'light');
+      root.classList.add(theme === 'light' ? 'light' : 'dark');
+      root.style.fontSize = ({ sm: '14px', md: '16px', lg: '18px' })[font] || '16px';
+      root.lang = lang === 'en' ? 'en' : 'es';
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <noscript>Necesitas habilitar JavaScript para ver este sitio. / You need to enable JavaScript to view this site.</noscript>
+  <div id="root"></div>
+</body>
+
+</html>
