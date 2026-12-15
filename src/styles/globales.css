@@ -126,7 +126,7 @@
   }
 
   .icon-btn {
-    @apply relative grid h-9 w-9 place-items-center rounded-full border border-line/15 bg-transparent text-accent transition-[border-color,background-color,color] duration-300 hover:border-accent/60;
+    @apply relative grid h-9 w-9 place-items-center rounded-full border border-line/15 bg-canvas text-accent transition-[border-color,background-color,color] duration-300 hover:border-accent/60;
   }
 
   .segmented {

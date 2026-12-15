@@ -80,27 +80,30 @@ const ExperienceSection = () => {
     <SectionWrapper id="experiencia" tkey="experience">
       <div className="grid gap-6 lg:grid-cols-[0.95fr_1.25fr]">
         {/* Línea de tiempo */}
-        <ol className="relative space-y-3 before:absolute before:bottom-4 before:left-[1.15rem] before:top-4 before:w-px before:bg-gradient-to-b before:from-accent/50 before:via-accent/20 before:to-transparent">
+        {/* La guía vertical vive en su propia columna (centrada en los nodos) y nunca cruza las tarjetas;
+            cada nodo tiene fondo sólido y z-10 para cortarla limpiamente. */}
+        <ol className="relative space-y-3 before:absolute before:bottom-4 before:left-[calc(1.125rem_-_0.5px)] before:top-4 before:z-0 before:w-px before:bg-gradient-to-b before:from-accent/50 before:via-accent/20 before:to-transparent">
           {experience.map((item) => {
             const isActive = item.id === activeId;
             return (
-              <li key={item.id} data-z-item className="relative">
+              <li key={item.id} data-z-item className="group relative grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3">
+                <span
+                  className={`relative z-10 mt-3.5 grid h-9 w-9 place-items-center rounded-full border bg-canvas transition-colors ${
+                    isActive ? 'border-accent text-accent' : 'border-line/20 text-muted group-hover:text-accent'
+                  }`}
+                  aria-hidden="true"
+                >
+                  <LuBriefcase className="h-4 w-4" />
+                </span>
                 <button
                   type="button"
                   onClick={() => setActiveId(isActive && window.innerWidth < 1024 ? null : item.id)}
                   aria-expanded={isActive}
                   aria-controls={`exp-panel-${item.id}`}
-                  className={`spot group flex w-full items-start gap-4 rounded-2xl border bg-transparent p-3.5 pr-4 text-left transition-[border-color] duration-500 ${
+                  className={`spot flex w-full items-start gap-4 rounded-2xl border bg-transparent p-3.5 pr-4 text-left transition-[border-color] duration-500 ${
                     isActive ? 'border-accent/45' : 'border-transparent hover:border-line/15'
                   }`}
                 >
-                  <span
-                    className={`relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors ${
-                      isActive ? 'border-accent bg-canvas text-accent' : 'border-line/20 bg-canvas text-muted group-hover:text-accent'
-                    }`}
-                  >
-                    <LuBriefcase className="h-4 w-4" aria-hidden="true" />
-                  </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2 font-mono text-[0.66rem] font-light uppercase tracking-[0.14em] text-muted">
                       {pick(item.period, lang)}
@@ -125,7 +128,7 @@ const ExperienceSection = () => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      className="card mt-2 overflow-hidden lg:hidden"
+                      className="card col-start-2 mt-2 overflow-hidden lg:hidden"
                     >
                       <ExperienceDetail item={item} index={experience.indexOf(item)} lang={lang} t={t} />
                     </motion.div>

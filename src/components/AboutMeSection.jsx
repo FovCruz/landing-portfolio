@@ -23,7 +23,7 @@ const AboutMeSection = () => {
         <ul className="grid auto-rows-fr gap-4 sm:grid-cols-2">
           {profile.pillars.map((pillar, pi) => (
             <li key={pillar.key} data-z-item className="card spot group h-full p-6">
-              <span className="grid h-11 w-11 place-items-center rounded-full border border-accent/30 text-accent transition-colors duration-500 group-hover:border-accent/70">
+              <span className="grid h-11 w-11 place-items-center rounded-full border border-accent/30 bg-canvas text-accent transition-colors duration-500 group-hover:border-accent/70">
                 <Icon name={pillar.icon} className="h-5 w-5" />
               </span>
               <Editable path={['profile', 'pillars', pi, 'title']} as="h3" className="mt-5 block text-[1.05rem] font-light text-accent" />

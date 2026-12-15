@@ -61,7 +61,7 @@ const ProjectVisual = ({ project, className = '' }) => {
       <span className="absolute h-[140%] w-[70%] rounded-full border border-line/10" aria-hidden="true" />
       <span className="absolute h-[95%] w-[47%] rounded-full border border-line/10" aria-hidden="true" />
       <span className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgb(var(--accent)/0.08),transparent_60%)]" aria-hidden="true" />
-      <span className="relative grid h-14 w-14 place-items-center rounded-full border border-accent/40 text-accent">
+      <span className="relative grid h-14 w-14 place-items-center rounded-full border border-accent/40 bg-canvas text-accent">
         <Icon name={project.icon} className="h-6 w-6" />
       </span>
     </div>

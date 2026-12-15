@@ -57,3 +57,18 @@ Edita el sitio sobre sí mismo y publica los cambios con un commit automático a
 - **La protección real es el token.** La validación de usuario y contraseña ocurre en el navegador y los hashes viajan en el bundle público. Sin un token con permiso de escritura, nadie puede modificar el sitio publicado. Usa una contraseña larga (una frase) y renueva el token periódicamente.
 - **Sin variables configuradas en producción**, el acceso exige un token válido con permiso de escritura sobre el repositorio.
 - **En local** (`npm start`) sin variables, el acceso es `admin` / `admin`.
+
+## Formulario de contacto (Resend)
+
+El formulario envía a la función serverless `api/contact.js`, que reenvía cada mensaje por la API de [Resend](https://resend.com) con `reply_to` apuntando al correo del visitante (respondes directo desde tu bandeja). Configura en Vercel → **Settings → Environment Variables** y haz **Redeploy**:
+
+| Variable | Obligatoria | Valor |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Sí | API key de Resend (`re_…`), con permiso *Sending access*. |
+| `CONTACT_TO_EMAIL` | No | Bandeja que recibe los mensajes (por defecto `fov.cruz@gmail.com`; acepta varias separadas por coma). |
+| `CONTACT_FROM_EMAIL` | No | Remitente (por defecto `Portafolio Fabian Cruz <portafolio@krondata.cl>`). El dominio debe estar verificado en Resend → Domains. |
+| `N8N_CONTACT_WEBHOOK_URL` | No | Webhook de n8n que recibe `{ name, email, message, lang, source, sentAt }` en JSON (por ejemplo, para avisar por Telegram). |
+
+- Antispam: campo *honeypot* oculto, validación de formato de correo y límites de largo en el servidor.
+- Si falta `RESEND_API_KEY`, la función responde error y el sitio muestra el mensaje de "no se pudo enviar".
+- En local, `npm start` no ejecuta las funciones de `api/`; usa `vercel dev` para probar el formulario.

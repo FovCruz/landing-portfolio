@@ -19,8 +19,30 @@ const SHORT_TITLES = {
   itsm: { es: 'Gestión TI & ITSM', en: 'IT Management & ITSM' },
 };
 
-/** Ajuste óptico del logo institucional dentro del disco (wordmarks anchos vs. isotipos). */
-const LOGO_FIT = { duoc: 'w-[80%]', 'cloud-arch': 'w-[74%]', 'fullstack-python': 'w-[74%]', 'oracle-one': 'w-[58%]' };
+/**
+ * Logo institucional dentro del disco.
+ * - Insignias redondas/cuadradas (p. ej. Acreditta): llenan todo el círculo (object-cover).
+ * - Logotipos anchos (wordmarks): se escalan al mayor rectángulo inscrito en el círculo,
+ *   así quedan lo más grandes posible sin recortarse.
+ */
+const InstLogo = ({ src, alt }) => {
+  const [ratio, setRatio] = useState(null);
+  const square = ratio !== null && ratio > 0.8 && ratio < 1.25;
+  // Rectángulo inscrito en un círculo de diámetro 1: ancho = r / sqrt(1 + r²) (r = ancho/alto).
+  const r = ratio && ratio >= 1 ? ratio : 1 / (ratio || 1);
+  const inscribed = Math.round((r / Math.sqrt(1 + r * r)) * 96);
+  const style = square ? undefined : ratio >= 1 ? { width: `${inscribed}%` } : { height: `${inscribed}%` };
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onLoad={(e) => setRatio(e.currentTarget.naturalWidth / (e.currentTarget.naturalHeight || 1))}
+      style={style}
+      className={square ? 'h-full w-full object-cover' : 'h-auto max-h-full w-auto max-w-full object-contain'}
+    />
+  );
+};
 
 const AUTOPLAY_MS = 6500;
 
@@ -109,7 +131,7 @@ const SkillsTabs = ({ t, lang }) => {
                     key={itemIndex}
                     className="spot group relative flex items-center gap-3.5 rounded-xl border border-line/15 px-4 py-3.5 transition-[border-color] duration-500 hover:border-accent/45"
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line/10 text-accent/75 transition-colors duration-500 group-hover:text-accent">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line/10 bg-canvas text-accent/75 transition-colors duration-500 group-hover:text-accent">
                       {slug ? <TechLogo slug={slug} className="h-[1.1rem] w-[1.1rem]" /> : <Icon name={active.icon} className="h-[1.1rem] w-[1.1rem]" />}
                     </span>
                     <span className="min-w-0 flex-1 text-sm font-light leading-snug text-ink/90 transition-colors duration-500 group-hover:text-accent">{pick(item, lang)}</span>
@@ -133,8 +155,8 @@ const SkillsTabs = ({ t, lang }) => {
 /* ------------------------------------------------------------------ */
 const CertSlide = ({ ed, contact, asset, t, lang }) => (
   <div className="grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-12">
-    <div className="mx-auto grid h-32 w-32 shrink-0 place-items-center rounded-full bg-[#f8f3ec] ring-1 ring-accent/40 ring-offset-4 ring-offset-canvas sm:h-40 sm:w-40">
-      <img src={asset(ed.logo)} alt={pick(ed.issuer, lang)} className={`${LOGO_FIT[ed.id] || 'w-[70%]'} h-auto`} loading="lazy" />
+    <div className="mx-auto grid h-32 w-32 shrink-0 place-items-center overflow-hidden rounded-full bg-[#f8f3ec] ring-1 ring-accent/40 ring-offset-4 ring-offset-canvas sm:h-40 sm:w-40">
+      <InstLogo key={ed.logo} src={asset(ed.logo)} alt={pick(ed.issuer, lang)} />
     </div>
 
     <div className="text-center md:text-left">
@@ -250,7 +272,7 @@ const CertCarousel = ({ t, lang }) => {
       <button
         type="button"
         onClick={() => go(-1)}
-        className="icon-btn absolute left-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 sm:grid lg:-left-5 lg:bg-canvas"
+        className="icon-btn absolute left-2 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 sm:grid lg:-left-5"
         aria-label={t('a11y.prev')}
       >
         <LuChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -258,7 +280,7 @@ const CertCarousel = ({ t, lang }) => {
       <button
         type="button"
         onClick={() => go(1)}
-        className="icon-btn absolute right-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 sm:grid lg:-right-5 lg:bg-canvas"
+        className="icon-btn absolute right-2 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 sm:grid lg:-right-5"
         aria-label={t('a11y.next')}
       >
         <LuChevronRight className="h-4 w-4" aria-hidden="true" />

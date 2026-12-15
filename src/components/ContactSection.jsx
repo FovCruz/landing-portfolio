@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import emailjs from 'emailjs-com';
 import Swal from 'sweetalert2';
 import { LuArrowUpRight, LuContact, LuSend } from 'react-icons/lu';
 import SectionWrapper from './SectionWrapper';
@@ -10,8 +9,8 @@ import { pick } from '../data/portfolioData';
 import { useContent, useEditor } from '../context/ContentContext';
 import { AddButton, AdminButton, EditActions } from './edit/Editable';
 
-// Credenciales públicas de EmailJS (las mismas que usaba la versión anterior del sitio).
-const EMAILJS = { service: 'service_citpnab', template: 'template_qojtbji', publicKey: 'Wa5ifEqnS-Rath25z' };
+// El formulario envía a la función serverless api/contact.js (Resend). Ver ADMIN_GUIDE.md.
+const CONTACT_ENDPOINT = '/api/contact';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const Field = ({ id, label, error, as = 'input', className = '', ...props }) => {
@@ -45,7 +44,8 @@ const ContactSection = () => {
   const { lang, theme } = usePreferences();
   const { channels } = useContent();
   const editor = useEditor();
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', message: '', website: '' });
+  const [status, setStatus] = useState('idle'); // idle · sending · success · error
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
 
@@ -72,18 +72,37 @@ const ContactSection = () => {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (sending || !validate()) return;
     setSending(true);
+    setStatus('sending');
     try {
-      await emailjs.send(
-        EMAILJS.service,
-        EMAILJS.template,
-        { from_name: form.name.trim(), from_email: form.email.trim(), message: form.message.trim() },
-        EMAILJS.publicKey
-      );
-      setForm({ name: '', email: '', message: '' });
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+          website: form.website, // honeypot
+          lang,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        // Errores de validación del servidor: se muestran junto a cada campo.
+        if (res.status === 400 && data.fields) {
+          const map = { name: 'errName', email: data.fields.email === 'invalid' ? 'errEmailInvalid' : 'errEmail', message: 'errMessage' };
+          setErrors(Object.fromEntries(Object.keys(data.fields).map((k) => [k, t(`contact.${map[k] || 'errMessage'}`)])));
+          setStatus('idle');
+          return;
+        }
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      setForm({ name: '', email: '', message: '', website: '' });
+      setStatus('success');
       Swal.fire({ title: t('contact.successTitle'), text: t('contact.successText'), icon: 'success', timer: 5000, showConfirmButton: false, ...swalTheme });
     } catch (err) {
+      setStatus('error');
       Swal.fire({ title: t('contact.failTitle'), text: t('contact.failText'), icon: 'error', ...swalTheme });
     } finally {
       setSending(false);
@@ -92,17 +111,27 @@ const ContactSection = () => {
 
   return (
     <SectionWrapper id="contacto" tkey="contact">
-      <form onSubmit={onSubmit} noValidate data-z-item className="mx-auto flex max-w-2xl flex-col gap-6">
+      <form onSubmit={onSubmit} noValidate data-z-item className="relative mx-auto flex max-w-2xl flex-col gap-6">
         <div className="grid gap-6 sm:grid-cols-2">
           <Field id="name" label={t('contact.name')} value={form.name} onChange={onChange} error={errors.name} autoComplete="name" />
           <Field id="email" type="email" label={t('contact.email')} value={form.email} onChange={onChange} error={errors.email} autoComplete="email" />
         </div>
         <Field id="message" as="textarea" label={t('contact.message')} value={form.message} onChange={onChange} error={errors.message} />
-        <div className="flex justify-center pt-2">
+        {/* Honeypot anti-spam: invisible para personas y lectores de pantalla. */}
+        <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+          <label htmlFor="website">Website</label>
+          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={onChange} />
+        </div>
+        <div className="flex flex-col items-center gap-3 pt-2">
           <button type="submit" className="btn-primary min-w-[12rem]" disabled={sending}>
             <LuSend className="h-4 w-4" aria-hidden="true" />
             {sending ? t('contact.sending') : t('contact.send')}
           </button>
+          <p role="status" aria-live="polite" className={`min-h-[1.25rem] text-center text-xs font-light ${status === 'error' ? 'text-red-400' : 'text-champagne'}`}>
+            {status === 'sending' && t('contact.statusSending')}
+            {status === 'success' && t('contact.statusSuccess')}
+            {status === 'error' && t('contact.statusError')}
+          </p>
         </div>
       </form>
 

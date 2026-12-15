@@ -125,7 +125,10 @@
     "ch_linkedin": "Red profesional y trayectoria",
     "ch_github": "Repositorios y código",
     "ch_email": "Correo directo",
-    "ch_company": "Consultoría tecnológica"
+    "ch_company": "Consultoría tecnológica",
+    "statusSending": "Enviando tu mensaje…",
+    "statusSuccess": "Mensaje enviado. Te responderé a la brevedad.",
+    "statusError": "No se pudo enviar. Inténtalo de nuevo o escríbeme por correo o WhatsApp."
   },
   "cv": {
     "title": "Currículum vitae",

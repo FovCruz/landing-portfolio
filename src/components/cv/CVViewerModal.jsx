@@ -72,7 +72,7 @@ const CVViewerModal = () => {
 
   const title = (
     <div className="flex min-w-0 items-center gap-3">
-      <span className="hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-accent/30 text-accent sm:grid">
+      <span className="hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-accent/30 bg-canvas text-accent sm:grid">
         <LuFileText className="h-5 w-5" aria-hidden="true" />
       </span>
       <div className="min-w-0">

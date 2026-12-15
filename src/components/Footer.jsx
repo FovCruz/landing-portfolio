@@ -27,7 +27,7 @@ const Footer = () => {
                   {...(/^(mailto:|tel:)/.test(ch.href) ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                   aria-label={pick(ch.label, lang)}
                   title={pick(ch.label, lang)}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-line/15 text-accent/75 transition-colors duration-300 hover:border-accent/60 hover:text-accent"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-line/15 bg-canvas text-accent/75 transition-colors duration-300 hover:border-accent/60 hover:text-accent"
                 >
                   <Icon name={ch.icon} className="h-[1.1rem] w-[1.1rem]" />
                 </a>
