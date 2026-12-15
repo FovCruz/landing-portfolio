@@ -300,7 +300,7 @@ html[data-pointer='fine'] :is(.spot, .btn, .btn-primary, .btn-secondary, .btn-gh
 }
 .orbit-photo {
   position: absolute;
-  inset: 19%;
+  inset: 10%;
   transform: translateZ(0);
   border-radius: 9999px;
 }

@@ -11,21 +11,21 @@ import { AdminButton, Editable } from './edit/Editable';
  */
 const RINGS = [
   {
-    tilt: '-16deg', lean: '73deg', r: 0.96, dur: 19,
+    tilt: '-16deg', lean: '73deg', r: 1, dur: 19,
     spheres: [
       { mat: 'pearl', s: '1.55rem', phase: 0 },
       { mat: 'glass', s: '2.6rem', phase: 0.5 },
     ],
   },
   {
-    tilt: '22deg', lean: '77deg', r: 0.8, dur: 26,
+    tilt: '22deg', lean: '77deg', r: 0.9, dur: 26,
     spheres: [
       { mat: 'gold', s: '1.05rem', phase: 0.15 },
       { mat: 'chrome', s: '0.75rem', phase: 0.62 },
     ],
   },
   {
-    tilt: '58deg', lean: '71deg', r: 1.06, dur: 34,
+    tilt: '58deg', lean: '71deg', r: 1.1, dur: 34,
     spheres: [
       { mat: 'glass', s: '1.35rem', phase: 0.3 },
       { mat: 'pearl', s: '0.62rem', phase: 0.72 },
@@ -34,9 +34,14 @@ const RINGS = [
   },
 ];
 
+/**
+ * La foto ocupa el 80 % de la escena (inset 10 %): 224 px en móvil, 256 px en sm y 320 px en lg.
+ * --R es la mitad de la escena; las órbitas (0,9R–1,1R) quedan siempre por fuera de la foto (0,8R)
+ * y su ancho total (~2,2R + esfera) cabe en 350 px de contenido a 390 px de pantalla.
+ */
 const OrbitPortrait = ({ alt, src }) => (
   <div
-    className="orbit-scene mx-auto aspect-square w-[19rem] [--R:9.5rem] sm:w-[24rem] sm:[--R:12rem] lg:w-[28rem] lg:[--R:14rem]"
+    className="orbit-scene mx-auto aspect-square w-[17.5rem] [--R:8.75rem] sm:w-[20rem] sm:[--R:10rem] lg:w-[25rem] lg:[--R:12.5rem]"
   >
     <div className="orbit-rig">
       <div className="orbit-photo overflow-hidden border border-accent/30 p-1.5">
