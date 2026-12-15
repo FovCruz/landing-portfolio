@@ -37,6 +37,9 @@ export const isExcluded = () =>
 /** Middleware de @vercel/analytics: devolver null cancela el evento. */
 export const analyticsBeforeSend = (event) => (isExcluded() ? null : event);
 
+/** Ruta y ancla de entrada, tomadas al cargar el script (antes de que el menú cambie el #). */
+const LANDING = safe(() => `${window.location.pathname}${window.location.hash}`.slice(0, 160), '/');
+
 const HIGH_ENTROPY = ['platformVersion', 'model', 'fullVersionList'];
 
 /** Client Hints (Chromium): distinguen Windows 10/11 y la versión real de macOS/Android. */
@@ -50,6 +53,9 @@ const clientHints = async () => {
   return Promise.race([full, timeout]);
 };
 
+/** `?ref=cv`, `?ref=linkedin`, `?ref=qr`… (código corto que pones en tus enlaces). */
+const refParam = () => (new URLSearchParams(window.location.search).get('ref') || '').slice(0, 40);
+
 const utmParams = () => {
   const p = new URLSearchParams(window.location.search);
   const utm = { source: p.get('utm_source') || '', medium: p.get('utm_medium') || '', campaign: p.get('utm_campaign') || '' };
@@ -57,8 +63,9 @@ const utmParams = () => {
 };
 
 export const collectVisit = async ({ lang, theme }) => ({
-  path: window.location.pathname,
+  landingPath: LANDING,
   referrer: document.referrer || '',
+  ref: refParam(),
   utm: utmParams(),
   uaData: await clientHints(),
   touch: navigator.maxTouchPoints || 0,

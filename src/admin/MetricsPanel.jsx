@@ -248,9 +248,12 @@ const RecentLog = ({ rows }) => (
                 {v.screen || '—'}
                 {v.dpr ? ` @${v.dpr}x` : ''}
               </td>
-              <td className="max-w-[14rem] truncate px-3 py-2" title={v.referrerUrl || undefined}>
+              <td
+                className="max-w-[16rem] truncate px-3 py-2"
+                title={[v.referrerDetail, v.referrerUrl, v.landingPath && `Entrada: ${v.landingPath}`].filter(Boolean).join('\n') || undefined}
+              >
                 {v.referrer}
-                {v.utm?.campaign ? ` · ${v.utm.campaign}` : ''}
+                {v.landingPath && v.landingPath !== '/' ? <span className="text-muted"> → {v.landingPath}</span> : null}
               </td>
               <td className="whitespace-nowrap px-3 py-2">
                 {String(v.lang || '').toUpperCase()} · {v.theme === 'light' ? 'claro' : 'oscuro'}

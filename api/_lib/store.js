@@ -54,9 +54,10 @@ const memRecord = ({ hash, day, dims, entry, wantAlert }) => {
     memHincr(`pf:day:${day}`, "uniques");
     DIMENSIONS.forEach((d) => dims[d] && memHincr(`pf:r:${d}`, dims[d]));
   }
+  const today = mem.hashes.get(`pf:day:${day}`) || {};
   mem.recent.unshift({ ...entry, visitorType: isNew ? "Nueva visita" : "Regreso hoy" });
   mem.recent.length = Math.min(mem.recent.length, RECENT_MAX);
-  return { isNew, alert, totalViews, totalUnique, backend: "memory" };
+  return { isNew, alert, totalViews, totalUnique, todayViews: today.views || 0, todayUnique: today.uniques || 0, backend: "memory" };
 };
 
 /* ---------------------------------- API pública ---------------------------------- */
@@ -75,7 +76,7 @@ export async function recordVisit({ hash, day, dims, entry, wantAlert }) {
     first.expire(`pf:day:${day}`, DAY_TTL);
     // Sin webhook configurado no se consume el freno (la primera alerta llega en cuanto se configure).
     if (wantAlert) first.set(`pf:alert:${hash}`, 1, { nx: true, ex: ALERT_TTL });
-    const [seen, totalViews, , , alertSet] = await withTimeout(first.exec());
+    const [seen, totalViews, todayViews, , alertSet] = await withTimeout(first.exec());
     const isNew = seen === "OK";
 
     const second = kv.pipeline();
@@ -85,6 +86,7 @@ export async function recordVisit({ hash, day, dims, entry, wantAlert }) {
       DIMENSIONS.forEach((d) => dims[d] && second.hincrby(`pf:r:${d}`, dims[d], 1));
     } else {
       second.get("pf:uniques");
+      second.hget(`pf:day:${day}`, "uniques");
     }
     second.lpush("pf:recent", JSON.stringify({ ...entry, visitorType: isNew ? "Nueva visita" : "Regreso hoy" }));
     second.ltrim("pf:recent", 0, RECENT_MAX - 1);
@@ -94,6 +96,8 @@ export async function recordVisit({ hash, day, dims, entry, wantAlert }) {
       alert: Boolean(wantAlert) && alertSet === "OK",
       totalViews: Number(totalViews) || 0,
       totalUnique: Number(out[0]) || 0,
+      todayViews: Number(todayViews) || 0,
+      todayUnique: Number(out[1]) || 0, // HINCRBY (nuevo) o HGET (regreso) del día
       backend: "kv",
     };
   } catch (error) {

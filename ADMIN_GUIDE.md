@@ -158,7 +158,30 @@ Qué se guarda (sin IPs):
 
 `GET /api/visit?mode=stats` exige `Authorization: Bearer <token>` con el mismo token de GitHub que usas para publicar: el servidor confirma con GitHub que puede escribir en el repositorio. Si aún no lo pegaste en la sesión, el panel te lo pide.
 
-### Paso 3: alertas de visitas en Telegram
+### Paso 3: enlaces con `?ref=` (para saber de dónde llega cada visita)
+
+El origen se determina en este orden: `?ref=` → `utm_source` → dominio de referencia → navegador interno de una app → acceso directo. Usa estos enlaces según dónde los publiques:
+
+| Dónde lo pones | Enlace | Aparece como |
+| --- | --- | --- |
+| Currículum PDF | `https://fcruz.vercel.app/?ref=cv` | Currículum PDF (CV) |
+| Perfil de LinkedIn (sitio web / destacado) | `https://fcruz.vercel.app/?ref=linkedin` | Perfil LinkedIn |
+| Mensajes de WhatsApp | `https://fcruz.vercel.app/?ref=whatsapp` | WhatsApp |
+| Telegram | `https://fcruz.vercel.app/?ref=telegram` | Telegram |
+| Código QR (tarjeta, presentación) | `https://fcruz.vercel.app/?ref=qr` | Código QR |
+| Perfil de GitHub / README | `https://fcruz.vercel.app/?ref=github` | GitHub |
+| Firma de correo | `https://fcruz.vercel.app/?ref=email` | Correo electrónico |
+| Sitio de Krondata | `https://fcruz.vercel.app/?ref=krondata` | Sitio Krondata |
+| Postulación en un portal | `https://fcruz.vercel.app/?ref=computrabajo` (o `laborum`, `getonbrd`, `indeed`…) | Portal de empleo (computrabajo) |
+| Directo a una sección | `https://fcruz.vercel.app/?ref=cv#proyectos` | Currículum PDF (CV) · entrada `/#proyectos` |
+
+Cualquier otro código también sirve: `?ref=feria2026` aparece como `Enlace ?ref=feria2026`.
+
+Sin parámetros, el origen sale del sitio anterior: `Gmail`, `Outlook`, `Google Search`, `Bing`, `X / Twitter`, `LinkedIn`, `GitHub`, `ChatGPT`, portales de empleo o `desde dominio.cl` para cualquier otro sitio. Si el enlace se abre dentro de una app sin enviar el sitio anterior (muy común en el celular), se detecta su navegador interno: `WhatsApp (App móvil)`, `Telegram (App móvil)`, `LinkedIn (App móvil)`, `Instagram (App móvil)`, `Facebook (App móvil)` o `Gmail (App móvil)`. Sin nada de lo anterior: `Acceso directo (URL / Marcador)`.
+
+Ten en cuenta que la mayoría de los navegadores solo envía el **dominio** del sitio anterior, no la página exacta.
+
+### Paso 4: alertas de visitas en Telegram
 
 Con `N8N_VISIT_WEBHOOK_URL` configurada, `api/visit.js` avisa **una vez cada 60 minutos por visitante** (recargas y navegación no repiten la alerta), con un límite de 2,5 s y la cabecera `X-Webhook-Secret` si existe `N8N_WEBHOOK_SECRET`:
 
@@ -166,6 +189,12 @@ Con `N8N_VISIT_WEBHOOK_URL` configurada, `api/visit.js` avisa **una vez cada 60 
 {
   "source": "portfolio-fcruz-visit",
   "visitorType": "Nueva visita",
+  "sourceLabel": "Currículum PDF (CV)",
+  "referrer": "CV",
+  "referrerDetail": "ref=cv",
+  "referrerUrl": "",
+  "landingPath": "/#proyectos",
+  "deviceSummary": "Teléfono Móvil · iOS 18.1 · Safari",
   "location": "🇨🇱 Santiago, RM, Chile",
   "city": "Santiago",
   "region": "RM",
@@ -179,20 +208,31 @@ Con `N8N_VISIT_WEBHOOK_URL` configurada, `api/visit.js` avisa **una vez cada 60 
   "viewport": "390x664",
   "dpr": 3,
   "timezone": "America/Santiago",
-  "referrer": "LinkedIn",
-  "referrerUrl": "https://www.linkedin.com/feed/",
   "utm": { "source": "", "medium": "", "campaign": "" },
   "navLang": "es-CL",
   "lang": "es",
   "theme": "dark",
   "timestamp": "2026-12-15T15:55:00-03:00",
   "timestampText": "15 de diciembre de 2026, 3:55 p. m.",
+  "todayUnique": 9,
+  "todayViews": 14,
   "totalUnique": 142,
   "totalViews": 318
 }
 ```
 
-`visitorType` es `Nueva visita` o `Regreso hoy`. `referrerUrl` va sin parámetros (pueden traer datos personales). `asn` solo se llena si Vercel envía esa cabecera.
+| Campo | Qué es |
+| --- | --- |
+| `sourceLabel` | Origen listo para mostrar (ver Paso 3). |
+| `referrer` | Categoría corta para agrupar: `CV`, `LinkedIn`, `WhatsApp`, `Telegram`, `QR`, `GitHub`, `Correo`, `Google`, `Buscadores`, `Redes sociales`, `IA`, `Portales de empleo`, `Krondata`, `Campaña`, `Sitio externo` o `Directo`. |
+| `referrerDetail` | Contexto: `ref=cv`, `utm: linkedin / social / perfil`, el dominio de origen o `Navegador interno de la app (sin referrer)`. |
+| `referrerUrl` | URL del sitio anterior tal como la envió el navegador (vacía si no hay). |
+| `landingPath` | Ruta y ancla de entrada: `/`, `/#proyectos`, `/#contacto`… |
+| `deviceSummary` | Dispositivo · sistema · navegador en una línea. |
+| `todayUnique` / `todayViews` | Únicos y vistas del día en Chile, incluida esta visita. |
+| `totalUnique` / `totalViews` | Acumulados históricos. |
+
+`visitorType` es `Nueva visita` o `Regreso hoy`. `asn` solo se llena si Vercel envía esa cabecera.
 
 Workflow en n8n (igual al de contacto, con otro *Path*, por ejemplo `portfolio-visitas`):
 
@@ -201,13 +241,14 @@ Workflow en n8n (igual al de contacto, con otro *Path*, por ejemplo `portfolio-v
 
    ```
    👀 {{ $json.body.visitorType }} en el portafolio
+   🔗 {{ $json.body.sourceLabel }}{{ $json.body.referrerUrl ? ' · ' + $json.body.referrerUrl : '' }}
+   🧭 Entró por {{ $json.body.landingPath }}
    📍 {{ $json.body.location }}
-   📱 {{ $json.body.deviceType }} · {{ $json.body.os }} · {{ $json.body.browser }}
+   📱 {{ $json.body.deviceSummary }}
    🖥️ {{ $json.body.screen }} @{{ $json.body.dpr }}x · {{ $json.body.timezone }}
-   🔗 {{ $json.body.referrer }} {{ $json.body.referrerUrl }}
    🌐 {{ $json.body.lang.toUpperCase() }} · tema {{ $json.body.theme }} · navegador {{ $json.body.navLang }}
    🕒 {{ $json.body.timestampText }}
-   📊 Únicos: {{ $json.body.totalUnique }} · Vistas: {{ $json.body.totalViews }}
+   📊 Hoy: {{ $json.body.todayUnique }} únicos / {{ $json.body.todayViews }} vistas · Total: {{ $json.body.totalUnique }} / {{ $json.body.totalViews }}
    ```
 
 3. Activa el workflow, copia la **Production URL** y agrégala en Vercel como `N8N_VISIT_WEBHOOK_URL` (el secreto `N8N_WEBHOOK_SECRET` es el mismo del contacto). **Redeploy**.

@@ -10,7 +10,7 @@
 //   VISIT_HASH_SALT                       (opcional) sal del hash anónimo de visitante.
 import { createHash } from "node:crypto";
 import { chileDay, chileTimestamp, lastChileDays } from "./_lib/time.js";
-import { detectBrowser, detectDevice, detectGeo, detectOS, detectReferrer, isBot } from "./_lib/visitor.js";
+import { detectBrowser, detectDevice, detectGeo, detectOS, detectSource, deviceSummary, isBot } from "./_lib/visitor.js";
 import { DIMENSIONS, readStats, recordVisit } from "./_lib/store.js";
 import { isAdminRequest } from "./_lib/adminAuth.js";
 
@@ -32,6 +32,11 @@ const readBody = (req) => {
 const str = (v, max = 80) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const num = (v, min, max) => (Number.isFinite(Number(v)) ? Math.min(max, Math.max(min, Number(v))) : 0);
 const size = (v) => (/^\d{2,5}x\d{2,5}$/.test(String(v)) ? String(v) : "");
+/** Ruta + hash con que entró, p. ej. "/" o "/#proyectos" (sin query: ref/utm van aparte). */
+const landing = (v) => {
+  const p = str(v, 160);
+  return /^\/[^\s?]*(#\S*)?$/.test(p) ? p : "/";
+};
 const clientIp = (req) =>
   String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || String(req.headers["x-real-ip"] || "") || req.socket?.remoteAddress || "";
 
@@ -82,10 +87,18 @@ async function track(req, res) {
     const { iso: timestamp, display: timestampText } = chileTimestamp(now);
     const geo = detectGeo(req);
     const utm = { source: str(body.utm?.source), medium: str(body.utm?.medium), campaign: str(body.utm?.campaign) };
-    const { referrer, referrerUrl } = detectReferrer(str(body.referrer, 600), utm, String(req.headers.host || ""));
+    const { referrer, sourceLabel, referrerDetail, referrerUrl } = detectSource({
+      rawReferrer: str(body.referrer, 600),
+      ref: str(body.ref, 40),
+      utm,
+      ua,
+      ownHost: String(req.headers.host || ""),
+    });
+    const landingPath = landing(body.landingPath || body.path);
     const deviceType = detectDevice(ua, hints, touch);
     const os = detectOS(ua, hints, touch);
     const browser = detectBrowser(ua, hints, body);
+    const summary = deviceSummary(deviceType, os, browser);
     const lang = body.lang === "en" ? "en" : "es";
     const theme = body.theme === "light" ? "light" : "dark";
     const screen = size(body.screen);
@@ -103,13 +116,17 @@ async function track(req, res) {
       deviceType,
       os,
       browser,
+      deviceSummary: summary,
       model: hints.model || "",
       screen,
       viewport,
       dpr,
       timezone,
-      referrer,
+      referrer: sourceLabel,
+      referrerCategory: referrer,
+      referrerDetail,
       referrerUrl,
+      landingPath,
       utm: utm.source || utm.medium || utm.campaign ? utm : undefined,
       navLang,
       lang,
@@ -122,7 +139,7 @@ async function track(req, res) {
       browser: browser.replace(/ \d.*$/, ""),
       location: geo.place,
       country: `${geo.flag} ${geo.country}`,
-      referrer,
+      referrer: sourceLabel,
       lang: lang.toUpperCase(),
     };
 
@@ -139,6 +156,7 @@ async function track(req, res) {
         region: geo.region,
         country: geo.country,
         asn: geo.asn,
+        deviceSummary: summary,
         deviceType,
         os,
         browser,
@@ -147,14 +165,19 @@ async function track(req, res) {
         viewport,
         dpr,
         timezone,
+        sourceLabel,
         referrer,
+        referrerDetail,
         referrerUrl,
+        landingPath,
         utm,
         navLang,
         lang,
         theme,
         timestamp,
         timestampText,
+        todayUnique: result.todayUnique,
+        todayViews: result.todayViews,
         totalUnique: result.totalUnique,
         totalViews: result.totalViews,
       });

@@ -124,54 +124,137 @@ export const detectGeo = (req) => {
 };
 
 /* ---------------------------------- Origen ----------------------------------- */
-const SOURCES = [
-  [/linkedin\.|lnkd\.in/i, "LinkedIn"],
-  [/github\.(com|io)/i, "GitHub"],
-  [/google\./i, "Google"],
-  [/bing\.|duckduckgo\.|yahoo\.|ecosia\./i, "Buscadores"],
-  [/whatsapp|wa\.me/i, "WhatsApp"],
-  [/t\.me|telegram/i, "Telegram"],
-  [/krondata\.cl/i, "Krondata"],
-  [/instagram\.|facebook\.|fb\.me|l\.facebook/i, "Instagram / Facebook"],
-  [/x\.com|twitter\.|t\.co/i, "X / Twitter"],
+// Cada origen tiene una categoría corta (`referrer`, para agrupar) y una etiqueta lista para leer
+// (`sourceLabel`, la que se muestra en Telegram, el panel y los rankings).
+export const DIRECT_LABEL = "Acceso directo (URL / Marcador)";
+
+/** Parámetros cortos `?ref=` y valores de `utm_source` (palabra suelta, no dominio). */
+const REF_CODES = [
+  [/^(cv|pdf|resume|curriculum|curr[ií]culum)$/i, "CV", "Currículum PDF (CV)"],
+  [/^(linkedin|li|lnkd|linkedin-profile|perfil-linkedin)$/i, "LinkedIn", "Perfil LinkedIn"],
+  [/^(whatsapp|wa|wsp)$/i, "WhatsApp", "WhatsApp"],
+  [/^(telegram|tg)$/i, "Telegram", "Telegram"],
+  [/^qr$/i, "QR", "Código QR"],
+  [/^(github|gh)$/i, "GitHub", "GitHub"],
+  [/^(email|mail|correo|gmail|outlook|firma|signature)$/i, "Correo", "Correo electrónico"],
+  [/^(krondata|kd)$/i, "Krondata", "Sitio Krondata"],
+  [/^(instagram|ig)$/i, "Redes sociales", "Instagram"],
+  [/^(facebook|fb)$/i, "Redes sociales", "Facebook"],
+  [/^(twitter|x)$/i, "Redes sociales", "X / Twitter"],
+  [/^(google)$/i, "Google", "Google"],
+  [/^(computrabajo|laborum|bumeran|indeed|getonbrd|chiletrabajos|trabajando)$/i, "Portales de empleo", null],
 ];
 
-const classify = (text) => (SOURCES.find(([re]) => re.test(text)) || [])[1];
-
-// utm_source llega como palabra suelta (linkedin, github, cv…), no como dominio.
-const UTM_SOURCES = [
-  [/linkedin|lnkd/i, "LinkedIn"],
-  [/github/i, "GitHub"],
-  [/google/i, "Google"],
-  [/whatsapp|^wa$/i, "WhatsApp"],
-  [/telegram|^tg$/i, "Telegram"],
-  [/krondata/i, "Krondata"],
-  [/instagram|facebook|^fb$|^ig$|meta/i, "Instagram / Facebook"],
-  [/twitter|^x$/i, "X / Twitter"],
-  [/^(cv|pdf|resume|curriculum|qr|direct[oa]?)$/i, "Directo / CV"],
+/** Dominios de referencia conocidos (se evalúan en orden: lo más específico primero). */
+const HOSTS = [
+  [/(^|\.)mail\.google\.com$/i, "Correo", "Gmail"],
+  [/(^|\.)(outlook\.live\.com|outlook\.office(365)?\.com|outlook\.com)$/i, "Correo", "Outlook"],
+  [/(^|\.)mail\.yahoo\.com$/i, "Correo", "Yahoo Mail"],
+  [/(^|\.)(linkedin\.com|lnkd\.in)$/i, "LinkedIn", "LinkedIn"],
+  [/(^|\.)(github\.com|github\.io)$/i, "GitHub", "GitHub"],
+  [/(^|\.)google\.[a-z.]+$/i, "Google", "Google Search"],
+  [/(^|\.)bing\.com$/i, "Buscadores", "Bing"],
+  [/(^|\.)duckduckgo\.com$/i, "Buscadores", "DuckDuckGo"],
+  [/(^|\.)(search\.)?yahoo\.com$/i, "Buscadores", "Yahoo Search"],
+  [/(^|\.)ecosia\.org$/i, "Buscadores", "Ecosia"],
+  [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/i, "IA", "ChatGPT"],
+  [/(^|\.)perplexity\.ai$/i, "IA", "Perplexity"],
+  [/(^|\.)(claude\.ai)$/i, "IA", "Claude"],
+  [/(^|\.)(gemini\.google\.com)$/i, "IA", "Gemini"],
+  [/(^|\.)(web\.whatsapp\.com|wa\.me|whatsapp\.com)$/i, "WhatsApp", "WhatsApp Web"],
+  [/(^|\.)(t\.me|web\.telegram\.org|telegram\.org)$/i, "Telegram", "Telegram"],
+  [/(^|\.)(t\.co|x\.com|twitter\.com)$/i, "Redes sociales", "X / Twitter"],
+  [/(^|\.)(facebook\.com|fb\.me|fb\.com)$/i, "Redes sociales", "Facebook"],
+  [/(^|\.)instagram\.com$/i, "Redes sociales", "Instagram"],
+  [/(^|\.)(youtube\.com|youtu\.be)$/i, "Redes sociales", "YouTube"],
+  [/(^|\.)krondata\.cl$/i, "Krondata", "Sitio Krondata"],
+  [/(^|\.)(computrabajo\.[a-z.]+|laborum\.cl|bumeran\.[a-z.]+|indeed\.com|getonbrd\.com|chiletrabajos\.cl|trabajando\.cl)$/i, "Portales de empleo", null],
 ];
-const classifyUtm = (text) => (UTM_SOURCES.find(([re]) => re.test(text)) || [])[1];
+
+/** Navegadores internos de apps (el referrer suele llegar vacío al abrir un enlace desde ellas). */
+const IN_APP = [
+  [/WhatsApp/i, "WhatsApp", "WhatsApp (App móvil)"],
+  [/Telegram/i, "Telegram", "Telegram (App móvil)"],
+  [/LinkedInApp/i, "LinkedIn", "LinkedIn (App móvil)"],
+  [/Instagram/i, "Redes sociales", "Instagram (App móvil)"],
+  [/FBAN|FBAV|FB_IAB|FBIOS/i, "Redes sociales", "Facebook (App móvil)"],
+  [/Gmail|GoogleMail/i, "Correo", "Gmail (App móvil)"],
+];
+
+const match = (list, text) => list.find(([re]) => re.test(text));
+const cleanCode = (v) => String(v || "").trim().toLowerCase().slice(0, 40);
 
 /**
- * Clasifica el origen. La URL guardada no lleva query ni fragmento (pueden contener datos personales).
- * Devuelve { referrer, referrerUrl }.
+ * Determina el origen de la visita, en este orden de prioridad:
+ *   1. `?ref=` corto (lo pones tú en el CV, LinkedIn, firma de correo…)
+ *   2. `utm_source` (+ medium / campaign)
+ *   3. `document.referrer` (dominio conocido o "desde dominio.cl")
+ *   4. navegador interno de una app (WhatsApp, Telegram, LinkedIn, Instagram, Facebook, Gmail)
+ *   5. sin nada de lo anterior → acceso directo
+ * Devuelve { referrer, sourceLabel, referrerDetail, referrerUrl }.
  */
-export const detectReferrer = (rawReferrer, utm = {}, ownHost = "") => {
+export const detectSource = ({ rawReferrer = "", ref = "", utm = {}, ua = "", ownHost = "" }) => {
   let host = "";
   let referrerUrl = "";
   try {
     if (rawReferrer) {
       const u = new URL(rawReferrer);
-      host = u.hostname.replace(/^www\./, "");
-      referrerUrl = `${u.protocol}//${u.host}${u.pathname}`.slice(0, 300);
+      if (u.protocol === "http:" || u.protocol === "https:") {
+        host = u.hostname.toLowerCase().replace(/^www\./, "");
+        referrerUrl = u.href.slice(0, 500);
+      }
     }
   } catch {
     /* referrer inválido */
   }
-  if (utm.source) {
-    const named = classifyUtm(String(utm.source));
-    return { referrer: named || `Otros (${String(utm.source).slice(0, 40)})`, referrerUrl };
+  const own = ownHost.toLowerCase().replace(/^www\./, "").replace(/:\d+$/, "");
+  const external = host && host !== own;
+  const viaHost = external ? ` · vía ${host}` : "";
+
+  const code = cleanCode(ref);
+  if (code) {
+    const hit = match(REF_CODES, code);
+    return {
+      referrer: hit ? hit[1] : "Enlace con ?ref",
+      sourceLabel: hit ? hit[2] || `Portal de empleo (${code})` : `Enlace ?ref=${code}`,
+      referrerDetail: `ref=${code}${viaHost}`,
+      referrerUrl: external ? referrerUrl : "",
+    };
   }
-  if (!host || (ownHost && host === ownHost.replace(/^www\./, ""))) return { referrer: "Directo / CV", referrerUrl: "" };
-  return { referrer: classify(host) || "Otros", referrerUrl };
+
+  const utmSource = cleanCode(utm.source);
+  if (utmSource) {
+    const hit = match(REF_CODES, utmSource);
+    const extra = [utm.medium, utm.campaign].filter(Boolean).join(" / ");
+    return {
+      referrer: hit ? hit[1] : "Campaña",
+      sourceLabel: hit ? hit[2] || `Portal de empleo (${utmSource})` : `Campaña ${utmSource}`,
+      referrerDetail: `utm: ${utmSource}${extra ? ` / ${extra}` : ""}${viaHost}`,
+      referrerUrl: external ? referrerUrl : "",
+    };
+  }
+
+  if (external) {
+    const hit = match(HOSTS, host);
+    return {
+      referrer: hit ? hit[1] : "Sitio externo",
+      sourceLabel: hit ? hit[2] || `Portal de empleo (${host})` : `desde ${host}`,
+      referrerDetail: host,
+      referrerUrl,
+    };
+  }
+
+  const app = match(IN_APP, ua);
+  if (app) return { referrer: app[1], sourceLabel: app[2], referrerDetail: "Navegador interno de la app (sin referrer)", referrerUrl: "" };
+
+  return {
+    referrer: "Directo",
+    sourceLabel: DIRECT_LABEL,
+    referrerDetail: host ? "Recarga o navegación dentro del sitio" : "Sin referrer ni parámetros",
+    referrerUrl: "",
+  };
 };
+
+/** Resumen legible: "Teléfono Móvil · Android 15 · Chrome" / "PC Desktop · Windows 11 · Edge". */
+export const deviceSummary = (deviceType, os, browser) =>
+  [deviceType.replace("PC / Desktop", "PC Desktop"), os, browser.replace(/ \d[\d.]*$/, "").replace(/ Mobile$/, "")].join(" · ");
