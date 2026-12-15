@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Observabilidad SRE">
+
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#121722"/><stop offset="0.55" stop-color="#0d1118"/><stop offset="1" stop-color="#0a0d13"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+    <stop offset="0" stop-color="#e6c79c" stop-opacity="0.16"/><stop offset="1" stop-color="#e6c79c" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff1e6"/><stop offset="0.35" stop-color="#ffddcc"/><stop offset="0.7" stop-color="#e6c79c"/><stop offset="1" stop-color="#b8892e"/>
+  </linearGradient>
+  <linearGradient id="goldU" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="1000">
+    <stop offset="0" stop-color="#fff1e6"/><stop offset="0.4" stop-color="#ffddcc"/><stop offset="0.75" stop-color="#e6c79c"/><stop offset="1" stop-color="#c79a45"/>
+  </linearGradient>
+  <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#d4af37" stop-opacity="0"/><stop offset="0.5" stop-color="#ffddcc"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="fillGold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffddcc" stop-opacity="0.28"/><stop offset="1" stop-color="#ffddcc" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffddcc" stop-opacity="0.09"/><stop offset="1" stop-color="#ffddcc" stop-opacity="0.02"/>
+  </linearGradient>
+  <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffddcc" fill-opacity="0.07"/></pattern>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/>
+<rect width="1600" height="1000" fill="url(#dots)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+  
+  <rect x="180" y="150" width="860" height="700" rx="22" fill="url(#glass)" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="180" y1="206" x2="1040" y2="206" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="210" cy="178" r="6" stroke="#ffddcc" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="232" cy="178" r="6" stroke="#ffddcc" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="254" cy="178" r="6" stroke="#ffddcc" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="610" y="186" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.55" text-anchor="middle" stroke="none">MON-01 · OBSERVABILITY</text>
+  <rect x="220" y="240" width="240" height="130" rx="16" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+    <text x="244" y="284" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="16" letter-spacing="3" fill="#ffddcc" fill-opacity="0.5" text-anchor="start" stroke="none">UPTIME</text>
+    <text x="244" y="340" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="40" letter-spacing="1" fill="#ffddcc" fill-opacity="0.95" text-anchor="start" stroke="none">99.98%</text><rect x="490" y="240" width="240" height="130" rx="16" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+    <text x="514" y="284" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="16" letter-spacing="3" fill="#ffddcc" fill-opacity="0.5" text-anchor="start" stroke="none">LATENCIA</text>
+    <text x="514" y="340" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="40" letter-spacing="1" fill="#ffddcc" fill-opacity="0.95" text-anchor="start" stroke="none">42 ms</text><rect x="760" y="240" width="240" height="130" rx="16" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+    <text x="784" y="284" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="16" letter-spacing="3" fill="#ffddcc" fill-opacity="0.5" text-anchor="start" stroke="none">CPU</text>
+    <text x="784" y="340" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="40" letter-spacing="1" fill="#ffddcc" fill-opacity="0.95" text-anchor="start" stroke="none">23%</text>
+  <rect x="220" y="400" width="780" height="400" rx="16" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="250" y1="470" x2="970" y2="470" stroke="#ffddcc" stroke-opacity="0.07" stroke-width="2"/><line x1="250" y1="550" x2="970" y2="550" stroke="#ffddcc" stroke-opacity="0.07" stroke-width="2"/><line x1="250" y1="630" x2="970" y2="630" stroke="#ffddcc" stroke-opacity="0.07" stroke-width="2"/><line x1="250" y1="710" x2="970" y2="710" stroke="#ffddcc" stroke-opacity="0.07" stroke-width="2"/>
+  <path d="M250 700 C 320 690, 350 620, 420 640 S 520 560, 590 590 S 690 500, 760 520 S 870 450, 970 470 L 970 770 L 250 770 Z" fill="url(#fillGold)" stroke="none"/>
+  <path d="M250 700 C 320 690, 350 620, 420 640 S 520 560, 590 590 S 690 500, 760 520 S 870 450, 970 470" stroke="url(#goldU)" stroke-width="4" stroke-opacity="1"/>
+  <circle cx="760" cy="520" r="9" fill="#ffddcc" stroke="none"/><circle cx="760" cy="520" r="20" stroke="#ffddcc" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="1140" y="210" width="300" height="110" rx="16" fill="url(#glass)" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+    <line x1="1170" y1="242" x2="1300" y2="242" stroke="#ffddcc" stroke-opacity="0.28" stroke-width="4"/><line x1="1170" y1="266" x2="1270" y2="266" stroke="#ffddcc" stroke-opacity="0.28" stroke-width="4"/><line x1="1170" y1="290" x2="1240" y2="290" stroke="#ffddcc" stroke-opacity="0.28" stroke-width="4"/>
+    <circle cx="1400" cy="265" r="10" fill="#ffddcc" fill-opacity="0.6" stroke="none"/><rect x="1140" y="360" width="300" height="110" rx="16" fill="url(#glass)" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+    <line x1="1170" y1="392" x2="1300" y2="392" stroke="#ffddcc" stroke-opacity="0.28" stroke-width="4"/><line x1="1170" y1="416" x2="1270" y2="416" stroke="#ffddcc" stroke-opacity="0.28" stroke-width="4"/><line x1="1170" y1="440" x2="1240" y2="440" stroke="#ffddcc" stroke-opacity="0.28" stroke-width="4"/>
+    <circle cx="1400" cy="415" r="10" fill="#d4af37" fill-opacity="1" stroke="none"/><rect x="1140" y="510" width="300" height="110" rx="16" fill="url(#glass)" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+    <line x1="1170" y1="542" x2="1300" y2="542" stroke="#ffddcc" stroke-opacity="0.28" stroke-width="4"/><line x1="1170" y1="566" x2="1270" y2="566" stroke="#ffddcc" stroke-opacity="0.28" stroke-width="4"/><line x1="1170" y1="590" x2="1240" y2="590" stroke="#ffddcc" stroke-opacity="0.28" stroke-width="4"/>
+    <circle cx="1400" cy="565" r="10" fill="#ffddcc" fill-opacity="0.6" stroke="none"/>
+  <path d="M1290 640 L1290 700" stroke="url(#goldU)" stroke-width="2" stroke-opacity="0.6" stroke-dasharray="6 10"/>
+  <rect x="1140" y="700" width="300" height="130" rx="18" stroke="url(#goldU)" stroke-width="2.5" stroke-opacity="1"/>
+  <path d="M1190 735 l70 32 -70 32 12 -32 z" stroke="url(#goldU)" stroke-width="3" stroke-opacity="1"/>
+  <text x="1290" y="760" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.85" text-anchor="start" stroke="none">ALERT-01</text><text x="1290" y="795" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.5" text-anchor="start" stroke="none">Telegram</text>
+
+</g>
+</svg>

@@ -83,7 +83,9 @@
     "privateSubject": "Technical review",
     "privateShort": "Private case",
     "page": "Page {{page}} of {{total}}",
-    "pagesLabel": "Project pagination"
+    "pagesLabel": "Project pagination",
+    "showMore": "View more projects ({{count}})",
+    "showLess": "View less"
   },
   "skills": {
     "eyebrow": "Skills & education",
@@ -128,7 +130,10 @@
     "ch_company": "Technology consulting",
     "statusSending": "Sending your message…",
     "statusSuccess": "Message sent. I will get back to you shortly.",
-    "statusError": "Could not send. Please try again or reach me by email or WhatsApp."
+    "statusError": "Could not send. Please try again or reach me by email or WhatsApp.",
+    "phName": "Your name",
+    "phEmail": "Your email address",
+    "phMessage": "Tell me about your project, role or idea…"
   },
   "cv": {
     "title": "Curriculum vitae",

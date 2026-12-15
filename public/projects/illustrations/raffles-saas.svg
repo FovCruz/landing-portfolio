@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Plataforma de rifas">
+
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#121722"/><stop offset="0.55" stop-color="#0d1118"/><stop offset="1" stop-color="#0a0d13"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+    <stop offset="0" stop-color="#e6c79c" stop-opacity="0.16"/><stop offset="1" stop-color="#e6c79c" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff1e6"/><stop offset="0.35" stop-color="#ffddcc"/><stop offset="0.7" stop-color="#e6c79c"/><stop offset="1" stop-color="#b8892e"/>
+  </linearGradient>
+  <linearGradient id="goldU" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="1000">
+    <stop offset="0" stop-color="#fff1e6"/><stop offset="0.4" stop-color="#ffddcc"/><stop offset="0.75" stop-color="#e6c79c"/><stop offset="1" stop-color="#c79a45"/>
+  </linearGradient>
+  <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#d4af37" stop-opacity="0"/><stop offset="0.5" stop-color="#ffddcc"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="fillGold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffddcc" stop-opacity="0.28"/><stop offset="1" stop-color="#ffddcc" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffddcc" stop-opacity="0.09"/><stop offset="1" stop-color="#ffddcc" stop-opacity="0.02"/>
+  </linearGradient>
+  <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffddcc" fill-opacity="0.07"/></pattern>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/>
+<rect width="1600" height="1000" fill="url(#dots)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+  
+  <rect x="160" y="130" width="880" height="740" rx="22" fill="url(#glass)" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="160" y1="186" x2="1040" y2="186" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="190" cy="158" r="6" stroke="#ffddcc" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="212" cy="158" r="6" stroke="#ffddcc" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="234" cy="158" r="6" stroke="#ffddcc" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="600" y="166" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.55" text-anchor="middle" stroke="none">TICKETERA · 600 NÚMEROS</text>
+  <circle cx="225" cy="250" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="225" y="257" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">001</text><circle cx="305" cy="250" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="305" y="257" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">002</text><circle cx="385" cy="250" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="385" y="257" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">003</text><circle cx="465" cy="250" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="465" y="257" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">004</text><circle cx="545" cy="250" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="545" y="257" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">005</text><circle cx="625" cy="250" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="625" y="257" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">006</text><circle cx="705" cy="250" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="705" y="257" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">007</text><circle cx="785" cy="250" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="785" y="257" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">008</text><circle cx="865" cy="250" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="865" y="257" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">009</text><circle cx="945" cy="250" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="945" y="257" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">010</text><circle cx="225" cy="345" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="225" y="352" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">011</text><circle cx="305" cy="345" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="305" y="352" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">012</text><circle cx="385" cy="345" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="385" y="352" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">013</text><circle cx="465" cy="345" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="465" y="352" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">014</text><circle cx="545" cy="345" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="545" y="352" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">015</text><circle cx="625" cy="345" r="30" stroke="#d4af37" stroke-width="2.5" stroke-dasharray="6 6"/>
+      <text x="625" y="352" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">016</text><circle cx="705" cy="345" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="705" y="352" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">017</text><circle cx="785" cy="345" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="785" y="352" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">018</text><circle cx="865" cy="345" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="865" y="352" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">019</text><circle cx="945" cy="345" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="945" y="352" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">020</text><circle cx="225" cy="440" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="225" y="447" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">021</text><circle cx="305" cy="440" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="305" y="447" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">022</text><circle cx="385" cy="440" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="385" y="447" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">023</text><circle cx="465" cy="440" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="465" y="447" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">024</text><circle cx="545" cy="440" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="545" y="447" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">025</text><circle cx="625" cy="440" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="625" y="447" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">026</text><circle cx="705" cy="440" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="705" y="447" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">027</text><circle cx="785" cy="440" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="785" y="447" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">028</text><circle cx="865" cy="440" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="865" y="447" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">029</text><circle cx="945" cy="440" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="945" y="447" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">030</text><circle cx="225" cy="535" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="225" y="542" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">031</text><circle cx="305" cy="535" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="305" y="542" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">032</text><circle cx="385" cy="535" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="385" y="542" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">033</text><circle cx="465" cy="535" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="465" y="542" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">034</text><circle cx="545" cy="535" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="545" y="542" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">035</text><circle cx="625" cy="535" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="625" y="542" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">036</text><circle cx="705" cy="535" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="705" y="542" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">037</text><circle cx="785" cy="535" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="785" y="542" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">038</text><circle cx="865" cy="535" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="865" y="542" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">039</text><circle cx="945" cy="535" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="945" y="542" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">040</text><circle cx="225" cy="630" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="225" y="637" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">041</text><circle cx="305" cy="630" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="305" y="637" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">042</text><circle cx="385" cy="630" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="385" y="637" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">043</text><circle cx="465" cy="630" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="465" y="637" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">044</text><circle cx="545" cy="630" r="30" stroke="#d4af37" stroke-width="2.5" stroke-dasharray="6 6"/>
+      <text x="545" y="637" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">045</text><circle cx="625" cy="630" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="625" y="637" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">046</text><circle cx="705" cy="630" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="705" y="637" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">047</text><circle cx="785" cy="630" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="785" y="637" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">048</text><circle cx="865" cy="630" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="865" y="637" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">049</text><circle cx="945" cy="630" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="945" y="637" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">050</text><circle cx="225" cy="725" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="225" y="732" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">051</text><circle cx="305" cy="725" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="305" y="732" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">052</text><circle cx="385" cy="725" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="385" y="732" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">053</text><circle cx="465" cy="725" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="465" y="732" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">054</text><circle cx="545" cy="725" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="545" y="732" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">055</text><circle cx="625" cy="725" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="625" y="732" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">056</text><circle cx="705" cy="725" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="705" y="732" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">057</text><circle cx="785" cy="725" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="785" y="732" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">058</text><circle cx="865" cy="725" r="30" fill="url(#gold)" stroke="none"/>
+      <text x="865" y="732" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#0b0e14" fill-opacity="1" stroke="none">059</text><circle cx="945" cy="725" r="30" stroke="#ffddcc" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="945" y="732" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="19" text-anchor="middle" fill="#ffddcc" fill-opacity="0.6" stroke="none">060</text>
+  <g transform="translate(1120 250) rotate(-6)">
+    <path d="M0 0 H330 a26 26 0 0 0 0 52 V170 a26 26 0 0 0 0 52 V330 H0 V222 a26 26 0 0 0 0 -52 V52 a26 26 0 0 0 0 -52 Z" fill="url(#glass)" stroke="url(#goldU)" stroke-width="3" stroke-opacity="1"/>
+    <line x1="250" y1="20" x2="250" y2="310" stroke="#ffddcc" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 10"/>
+    <text x="40" y="80" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.55" text-anchor="start" stroke="none">SORTEO</text>
+    <text x="40" y="170" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="54" letter-spacing="1" fill="#ffddcc" fill-opacity="1" text-anchor="start" stroke="none">N° 247</text>
+    <text x="40" y="230" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.55" text-anchor="start" stroke="none">RUT ••••••-K</text>
+    <text x="40" y="280" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.85" text-anchor="start" stroke="none">PAGADO ✓</text>
+  </g>
+  <text x="1285" y="700" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.45" text-anchor="middle" stroke="none">WEBPAY · SUPABASE</text>
+  <line x1="1150" y1="730" x2="1420" y2="730" stroke="url(#goldH)" stroke-width="2"/>
+
+</g>
+</svg>

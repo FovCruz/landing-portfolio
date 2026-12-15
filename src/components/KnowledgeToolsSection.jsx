@@ -5,6 +5,7 @@ import { LuArrowUpRight, LuChevronLeft, LuChevronRight, LuMail, LuPause, LuPlay 
 import SectionWrapper from './SectionWrapper';
 import Icon from './ui/Icon';
 import TechLogo from './ui/TechLogo';
+import TechTicker from './TechTicker';
 import { usePreferences } from '../context/AppContext';
 import { logoFor, pick } from '../data/portfolioData';
 import { useAsset, useContent } from '../context/ContentContext';
@@ -129,10 +130,10 @@ const SkillsTabs = ({ t, lang }) => {
                   <li
                     // eslint-disable-next-line react/no-array-index-key
                     key={itemIndex}
-                    className="spot group relative flex items-center gap-3.5 rounded-xl border border-line/15 px-4 py-3.5 transition-[border-color] duration-500 hover:border-accent/45"
+                    className="spot group relative flex items-center gap-4 rounded-xl border border-line/15 px-4 py-3.5 transition-[border-color] duration-500 hover:border-accent/45"
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line/10 bg-canvas text-accent/75 transition-colors duration-500 group-hover:text-accent">
-                      {slug ? <TechLogo slug={slug} className="h-[1.1rem] w-[1.1rem]" /> : <Icon name={active.icon} className="h-[1.1rem] w-[1.1rem]" />}
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line/10 bg-canvas text-accent/75 transition-colors duration-500 group-hover:text-accent">
+                      {slug ? <TechLogo slug={slug} className="h-[1.4rem] w-[1.4rem]" /> : <Icon name={active.icon} className="h-[1.4rem] w-[1.4rem]" />}
                     </span>
                     <span className="min-w-0 flex-1 text-sm font-light leading-snug text-ink/90 transition-colors duration-500 group-hover:text-accent">{pick(item, lang)}</span>
                     <EditActions kind="skill" index={itemIndex} ctx={activeIndex} compact className="shrink-0" />
@@ -334,7 +335,12 @@ const KnowledgeToolsSection = () => {
     <SectionWrapper id="conocimientos" tkey="skills">
       <SkillsTabs t={t} lang={lang} />
 
-      <h3 data-z-item className="mt-24 text-center text-2xl font-extralight text-accent sm:text-3xl">
+      {/* Ticker de tecnologías: cierra el bloque de stack, antes de la formación. */}
+      <div className="my-12 py-8 sm:my-16">
+        <TechTicker />
+      </div>
+
+      <h3 data-z-item className="text-center text-2xl font-extralight text-accent sm:text-3xl">
         {t('skills.educationTitle')}
       </h3>
       <CertCarousel t={t} lang={lang} />

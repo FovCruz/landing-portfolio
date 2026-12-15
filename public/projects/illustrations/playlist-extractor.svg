@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Extractor de playlists">
+
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#121722"/><stop offset="0.55" stop-color="#0d1118"/><stop offset="1" stop-color="#0a0d13"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+    <stop offset="0" stop-color="#e6c79c" stop-opacity="0.16"/><stop offset="1" stop-color="#e6c79c" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff1e6"/><stop offset="0.35" stop-color="#ffddcc"/><stop offset="0.7" stop-color="#e6c79c"/><stop offset="1" stop-color="#b8892e"/>
+  </linearGradient>
+  <linearGradient id="goldU" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="1000">
+    <stop offset="0" stop-color="#fff1e6"/><stop offset="0.4" stop-color="#ffddcc"/><stop offset="0.75" stop-color="#e6c79c"/><stop offset="1" stop-color="#c79a45"/>
+  </linearGradient>
+  <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#d4af37" stop-opacity="0"/><stop offset="0.5" stop-color="#ffddcc"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="fillGold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffddcc" stop-opacity="0.28"/><stop offset="1" stop-color="#ffddcc" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffddcc" stop-opacity="0.09"/><stop offset="1" stop-color="#ffddcc" stop-opacity="0.02"/>
+  </linearGradient>
+  <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffddcc" fill-opacity="0.07"/></pattern>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/>
+<rect width="1600" height="1000" fill="url(#dots)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+  
+  <rect x="170" y="150" width="760" height="700" rx="22" fill="url(#glass)" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="170" y1="206" x2="930" y2="206" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="200" cy="178" r="6" stroke="#ffddcc" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="222" cy="178" r="6" stroke="#ffddcc" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="244" cy="178" r="6" stroke="#ffddcc" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="550" y="186" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.55" text-anchor="middle" stroke="none">playlist-extractor.exe</text>
+  <rect x="220" y="250" width="660" height="70" rx="35" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <text x="260" y="294" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="22" letter-spacing="3" fill="#ffddcc" fill-opacity="0.6" text-anchor="start" stroke="none">youtube.com/playlist?list=…</text>
+  <rect x="220" y="350" width="660" height="260" rx="20" fill="url(#glass)" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="550" cy="480" r="70" stroke="url(#goldU)" stroke-width="3" stroke-opacity="1"/>
+  <path d="M528 445 L590 480 L528 515 Z" fill="url(#gold)" stroke="none"/>
+  <line x1="220" y1="670" x2="880" y2="670" stroke="#ffddcc" stroke-opacity="0.08" stroke-width="2"/>
+    <text x="240" y="660" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.7" text-anchor="start" stroke="none">01 · Intro.mp3</text>
+    <rect x="600" y="645" width="260" height="10" rx="5" stroke="#ffddcc" stroke-opacity="0.2" stroke-width="2"/>
+    <rect x="600" y="645" width="260" height="10" rx="5" fill="url(#gold)" stroke="none"/><line x1="220" y1="722" x2="880" y2="722" stroke="#ffddcc" stroke-opacity="0.08" stroke-width="2"/>
+    <text x="240" y="712" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.7" text-anchor="start" stroke="none">02 · Track.mp3</text>
+    <rect x="600" y="697" width="260" height="10" rx="5" stroke="#ffddcc" stroke-opacity="0.2" stroke-width="2"/>
+    <rect x="600" y="697" width="180" height="10" rx="5" fill="url(#gold)" stroke="none"/><line x1="220" y1="774" x2="880" y2="774" stroke="#ffddcc" stroke-opacity="0.08" stroke-width="2"/>
+    <text x="240" y="764" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.7" text-anchor="start" stroke="none">03 · Live.mp3</text>
+    <rect x="600" y="749" width="260" height="10" rx="5" stroke="#ffddcc" stroke-opacity="0.2" stroke-width="2"/>
+    <rect x="600" y="749" width="90" height="10" rx="5" fill="url(#gold)" stroke="none"/>
+  <path d="M960 500 H1040" stroke="url(#goldU)" stroke-width="3" stroke-opacity="1" stroke-dasharray="4 12"/><path d="M1030 485 L1050 500 L1030 515" stroke="url(#goldU)" stroke-width="3" stroke-opacity="1"/>
+  <g transform="translate(1100 230)">
+      <path d="M0 20 a14 14 0 0 1 14 -14 H100 l24 24 H286 a14 14 0 0 1 14 14 V140 a14 14 0 0 1 -14 14 H14 a14 14 0 0 1 -14 -14 Z" fill="url(#glass)" stroke="url(#goldU)" stroke-width="3" stroke-opacity="1"/>
+      <text x="30" y="100" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="26" letter-spacing="0" fill="#ffddcc" fill-opacity="1" text-anchor="start" stroke="none">/Rock</text>
+      <path d="M240 70 v40 a12 12 0 1 1 -8 -11 V78 l30 -8 v32 a12 12 0 1 1 -8 -11 V76 Z" stroke="#ffddcc" stroke-opacity="0.9" stroke-width="2.5"/>
+    </g><g transform="translate(1100 430)">
+      <path d="M0 20 a14 14 0 0 1 14 -14 H100 l24 24 H286 a14 14 0 0 1 14 14 V140 a14 14 0 0 1 -14 14 H14 a14 14 0 0 1 -14 -14 Z" fill="url(#glass)" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+      <text x="30" y="100" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="26" letter-spacing="0" fill="#ffddcc" fill-opacity="0.65" text-anchor="start" stroke="none">/Podcasts</text>
+      <path d="M240 70 v40 a12 12 0 1 1 -8 -11 V78 l30 -8 v32 a12 12 0 1 1 -8 -11 V76 Z" stroke="#ffddcc" stroke-opacity="0.4" stroke-width="2.5"/>
+    </g><g transform="translate(1100 630)">
+      <path d="M0 20 a14 14 0 0 1 14 -14 H100 l24 24 H286 a14 14 0 0 1 14 14 V140 a14 14 0 0 1 -14 14 H14 a14 14 0 0 1 -14 -14 Z" fill="url(#glass)" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+      <text x="30" y="100" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="26" letter-spacing="0" fill="#ffddcc" fill-opacity="0.65" text-anchor="start" stroke="none">/Estudio</text>
+      <path d="M240 70 v40 a12 12 0 1 1 -8 -11 V78 l30 -8 v32 a12 12 0 1 1 -8 -11 V76 Z" stroke="#ffddcc" stroke-opacity="0.4" stroke-width="2.5"/>
+    </g>
+
+</g>
+</svg>

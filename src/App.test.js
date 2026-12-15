@@ -73,11 +73,16 @@ test('navbar: exactamente 3 controles (Aa en ciclo, bandera de idioma y tema)', 
   await waitFor(() => expect(document.documentElement.lang).toBe('es'));
 });
 
-test('proyectos paginados y sin etiqueta "Destacado"', () => {
+test('proyectos: móvil 2×2 con "Ver más / Ver menos" y sin etiqueta "Destacado"', async () => {
+  // En jsdom matchMedia no coincide con ningún breakpoint → vista móvil.
   const { container } = render(<App />);
-  const cards = container.querySelectorAll('#proyectos ul.grid > li');
-  expect(cards.length).toBeGreaterThan(0);
-  expect(cards.length).toBeLessThanOrEqual(6);
+  const cards = () => container.querySelectorAll('#proyectos ul.grid > li');
+  expect(cards()).toHaveLength(4);
   expect(container.querySelector('#proyectos').textContent).not.toMatch(/Destacado|Featured/);
-  expect(screen.getByRole('navigation', { name: /Paginación de proyectos/i })).toBeInTheDocument();
+  expect(screen.queryByRole('navigation', { name: /Paginación de proyectos/i })).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: /Ver más proyectos/i }));
+  await waitFor(() => expect(cards().length).toBeGreaterThan(4));
+  fireEvent.click(screen.getByRole('button', { name: /Ver menos/i }));
+  await waitFor(() => expect(cards()).toHaveLength(4));
 });

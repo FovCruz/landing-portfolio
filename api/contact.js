@@ -5,12 +5,38 @@
 //   CONTACT_FROM_EMAIL       (opcional) remitente verificado en Resend.
 //   CONTACT_TO_EMAIL         (opcional) bandeja que recibe los mensajes.
 //   N8N_CONTACT_WEBHOOK_URL  (opcional) webhook de n8n para avisar por Telegram, etc.
+//   N8N_WEBHOOK_SECRET       (opcional) se envía en la cabecera X-Webhook-Secret al webhook.
 
 const DEFAULT_FROM = "Portafolio Fabian Cruz <portafolio@krondata.cl>";
 const DEFAULT_TO = "fov.cruz@gmail.com";
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 const LIMITS = { name: 120, email: 254, message: 5000 };
 const WEBHOOK_TIMEOUT_MS = 3000;
+const SOURCE = "portfolio-fcruz";
+const TIME_ZONE = "America/Santiago";
+
+/** Fecha/hora en Chile: ISO 8601 con desfase real (-03:00 / -04:00) + texto legible para Telegram. */
+const chileTimestamp = (date = new Date()) => {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: TIME_ZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+      timeZoneName: "longOffset",
+    })
+      .formatToParts(date)
+      .map((p) => [p.type, p.value])
+  );
+  const offset = (parts.timeZoneName || "GMT-03:00").replace("GMT", "") || "+00:00";
+  const iso = `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}${offset}`;
+  const display = new Intl.DateTimeFormat("es-CL", { timeZone: TIME_ZONE, dateStyle: "long", timeStyle: "short" }).format(date);
+  return { iso, display };
+};
 
 const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -33,13 +59,16 @@ const clean = (value, max) => (typeof value === "string" ? value.trim().slice(0,
 async function notifyWebhook(url, payload) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), WEBHOOK_TIMEOUT_MS);
+  const headers = { "Content-Type": "application/json" };
+  if (process.env.N8N_WEBHOOK_SECRET) headers["X-Webhook-Secret"] = process.env.N8N_WEBHOOK_SECRET;
   try {
-    await fetch(url, {
+    const response = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
+    if (!response.ok) console.error("Webhook n8n respondió", response.status);
   } catch (error) {
     console.error("Webhook n8n de contacto falló:", error.message);
   } finally {
@@ -84,22 +113,33 @@ export default async function handler(req, res) {
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
-  const sentAt = new Date().toISOString();
+  const now = new Date();
+  const { iso: timestamp, display: timestampText } = chileTimestamp(now);
 
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1f2937">
       <h2 style="margin:0 0 16px;font-weight:400">Nuevo mensaje desde el portafolio</h2>
       <p style="margin:0"><strong>Nombre:</strong> ${escapeHtml(name)}</p>
       <p style="margin:0"><strong>Correo:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
-      <p style="margin:0 0 16px"><strong>Idioma:</strong> ${lang.toUpperCase()}</p>
+      <p style="margin:0"><strong>Idioma:</strong> ${lang.toUpperCase()}</p>
+      <p style="margin:0 0 16px"><strong>Fecha:</strong> ${escapeHtml(timestampText)} (hora de Chile)</p>
       <div style="white-space:pre-wrap;border-left:3px solid #d4af37;padding:8px 16px;background:#faf7f2">${escapeHtml(message)}</div>
       <p style="margin-top:24px;font-size:12px;color:#6b7280">Responde directamente a este correo para contestarle a ${escapeHtml(name)}.</p>
     </div>`;
-  const text = `Nuevo mensaje desde el portafolio\n\nNombre: ${name}\nCorreo: ${email}\nIdioma: ${lang.toUpperCase()}\n\n${message}\n`;
+  const text = `Nuevo mensaje desde el portafolio\n\nNombre: ${name}\nCorreo: ${email}\nIdioma: ${lang.toUpperCase()}\nFecha: ${timestampText} (hora de Chile)\n\n${message}\n`;
 
   const webhookUrl = process.env.N8N_CONTACT_WEBHOOK_URL;
   const webhook = webhookUrl
-    ? notifyWebhook(webhookUrl, { name, email, message, lang, source: "portfolio", sentAt })
+    ? notifyWebhook(webhookUrl, {
+        source: SOURCE,
+        name,
+        email,
+        message,
+        lang,
+        timestamp, // ISO 8601 en hora de Chile, p. ej. 2026-12-15T10:32:04-03:00
+        timestampText, // legible, p. ej. "15 de diciembre de 2026, 10:32"
+        timestampUtc: now.toISOString(),
+      })
     : Promise.resolve();
 
   try {

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Configurador AtomIA">
+
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#121722"/><stop offset="0.55" stop-color="#0d1118"/><stop offset="1" stop-color="#0a0d13"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+    <stop offset="0" stop-color="#e6c79c" stop-opacity="0.16"/><stop offset="1" stop-color="#e6c79c" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff1e6"/><stop offset="0.35" stop-color="#ffddcc"/><stop offset="0.7" stop-color="#e6c79c"/><stop offset="1" stop-color="#b8892e"/>
+  </linearGradient>
+  <linearGradient id="goldU" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="1000">
+    <stop offset="0" stop-color="#fff1e6"/><stop offset="0.4" stop-color="#ffddcc"/><stop offset="0.75" stop-color="#e6c79c"/><stop offset="1" stop-color="#c79a45"/>
+  </linearGradient>
+  <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#d4af37" stop-opacity="0"/><stop offset="0.5" stop-color="#ffddcc"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="fillGold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffddcc" stop-opacity="0.28"/><stop offset="1" stop-color="#ffddcc" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffddcc" stop-opacity="0.09"/><stop offset="1" stop-color="#ffddcc" stop-opacity="0.02"/>
+  </linearGradient>
+  <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffddcc" fill-opacity="0.07"/></pattern>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/>
+<rect width="1600" height="1000" fill="url(#dots)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+  <g transform="translate(1180 330)">
+    <ellipse rx="230" ry="80" stroke="url(#goldU)" stroke-width="2.5" stroke-opacity="0.8"/>
+    <ellipse rx="230" ry="80" transform="rotate(60)" stroke="url(#goldU)" stroke-width="2.5" stroke-opacity="0.6"/>
+    <ellipse rx="230" ry="80" transform="rotate(-60)" stroke="url(#goldU)" stroke-width="2.5" stroke-opacity="0.6"/>
+    <circle r="34" fill="url(#gold)" stroke="none"/>
+    <circle cx="230" cy="0" r="12" fill="#ffddcc" stroke="none"/>
+    <circle cx="-115" cy="-199" r="10" fill="#e6c79c" stroke="none"/>
+    <circle cx="-115" cy="199" r="10" fill="#d4af37" stroke="none"/>
+  </g>
+  <rect x="200" y="170" width="720" height="660" rx="34" fill="url(#glass)" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <text x="250" y="240" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.55" text-anchor="start" stroke="none">CONFIGURADOR</text>
+  <text x="250" y="300" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="44" letter-spacing="0" fill="#ffddcc" fill-opacity="1" text-anchor="start" stroke="none">Arma tu solución</text>
+  
+    <rect x="250" y="350" width="620" height="76" rx="38" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2" />
+    <text x="290" y="397" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="24" letter-spacing="0" fill="#ffddcc" fill-opacity="0.65" text-anchor="start" stroke="none">Desarrollo web</text>
+    <rect x="770" y="373" width="64" height="30" rx="15" fill="url(#gold)" stroke="none"/>
+    <circle cx="818" cy="388" r="11" fill="#0b0e14" fill-opacity="1" stroke="none"/>
+    <rect x="250" y="450" width="620" height="76" rx="38" stroke="url(#goldU)" stroke-width="2.5" stroke-opacity="1" fill="url(#glass)"/>
+    <text x="290" y="497" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="24" letter-spacing="0" fill="#ffddcc" fill-opacity="1" text-anchor="start" stroke="none">Cloud &amp; DevOps</text>
+    <rect x="770" y="473" width="64" height="30" rx="15" fill="url(#gold)" stroke="none"/>
+    <circle cx="818" cy="488" r="11" fill="#0b0e14" fill-opacity="1" stroke="none"/>
+    <rect x="250" y="550" width="620" height="76" rx="38" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2" />
+    <text x="290" y="597" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="24" letter-spacing="0" fill="#ffddcc" fill-opacity="0.65" text-anchor="start" stroke="none">Automatización IA</text>
+    <rect x="770" y="573" width="64" height="30" rx="15" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+    <circle cx="786" cy="588" r="11" fill="#ffddcc" fill-opacity="0.5" stroke="none"/>
+  <line x1="250" y1="690" x2="870" y2="690" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="250" y1="690" x2="640" y2="690" stroke="url(#goldU)" stroke-width="4" stroke-opacity="1"/>
+  <circle cx="640" cy="690" r="14" fill="#ffddcc" stroke="none"/>
+  <text x="250" y="775" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="3" fill="#ffddcc" fill-opacity="0.55" text-anchor="start" stroke="none">ESTIMADO</text><text x="870" y="780" font-family="'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="40" letter-spacing="1" fill="#ffddcc" fill-opacity="1" text-anchor="end" stroke="none">UF 48</text>
+  <rect x="1000" y="620" width="380" height="210" rx="28" fill="url(#glass)" stroke="#ffddcc" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="1040" y1="680" x2="1330" y2="680" stroke="#ffddcc" stroke-opacity="0.5" stroke-width="5"/><line x1="1040" y1="720" x2="1270" y2="720" stroke="#ffddcc" stroke-opacity="0.38" stroke-width="5"/><line x1="1040" y1="760" x2="1210" y2="760" stroke="#ffddcc" stroke-opacity="0.26" stroke-width="5"/>
+
+</g>
+</svg>

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   LuArrowUpRight,
   LuCheck,
+  LuChevronDown,
   LuChevronLeft,
   LuChevronRight,
   LuExternalLink,
@@ -20,23 +21,28 @@ import { isPrivateCase, pick } from '../data/portfolioData';
 import { useAsset, useContent } from '../context/ContentContext';
 import { AddButton, EditActions } from './edit/Editable';
 
-const PrivateBadge = ({ t, short = false, className = '' }) => (
+/** `iconOnlyMobile`: en la grilla móvil 2×2 solo se muestra el candado (el texto queda para lectores de pantalla). */
+const PrivateBadge = ({ t, short = false, iconOnlyMobile = false, className = '' }) => (
   <span
     className={`inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-canvas/70 px-2.5 py-1 font-mono text-[0.62rem] font-light uppercase tracking-[0.14em] text-accent backdrop-blur ${className}`}
   >
     <LuLock className="h-3 w-3" aria-hidden="true" />
-    {t(short ? 'projects.privateShort' : 'projects.private')}
+    <span className={iconOnlyMobile ? 'max-md:sr-only' : undefined}>{t(short ? 'projects.privateShort' : 'projects.private')}</span>
   </span>
 );
 
 
-/** Proyectos por página según el ancho (3 columnas × 2 filas en desktop). */
+/**
+ * Proyectos por página según el ancho: 3 × 2 en desktop, 2 × 2 en tablet.
+ * En móvil (< 768px) no hay páginas: se muestran 2 × 2 y un botón "Ver más / Ver menos".
+ */
+export const MOBILE_INITIAL = 4;
 const usePerPage = () => {
   const get = () => {
     if (typeof window === 'undefined' || !window.matchMedia) return 6;
     if (window.matchMedia('(min-width: 1024px)').matches) return 6;
-    if (window.matchMedia('(min-width: 640px)').matches) return 4;
-    return 3;
+    if (window.matchMedia('(min-width: 768px)').matches) return 4;
+    return 0; // móvil
   };
   const [perPage, setPerPage] = useState(get);
   useEffect(() => {
@@ -78,22 +84,22 @@ const ProjectCard = ({ project, index, categoryLabel, lang, t, onOpen }) => (
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line/10">
         <ProjectVisual project={project} />
-        {isPrivateCase(project) && <PrivateBadge t={t} short className="absolute right-3 top-3" />}
+        {isPrivateCase(project) && <PrivateBadge t={t} short iconOnlyMobile className="absolute right-2 top-2 max-md:p-1.5 md:right-3 md:top-3" />}
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <p className="truncate font-mono text-[0.64rem] font-light uppercase tracking-[0.2em] text-champagne">
+      <div className="flex flex-1 flex-col p-3.5 md:p-6">
+        <p className="truncate font-mono text-[0.58rem] font-light uppercase tracking-[0.16em] text-champagne md:text-[0.64rem] md:tracking-[0.2em]">
           {pick(categoryLabel[project.categories[0]], lang)}
         </p>
-        <h3 className="mt-3 text-[1.15rem] font-light leading-snug text-accent">{pick(project.title, lang)}</h3>
-        <p className="mt-3 line-clamp-3 text-sm font-light leading-relaxed text-muted">{pick(project.summary, lang)}</p>
+        <h3 className="mt-2 line-clamp-3 text-[0.85rem] font-light leading-snug text-accent md:mt-3 md:line-clamp-none md:text-[1.15rem]">{pick(project.title, lang)}</h3>
+        <p className="mt-3 line-clamp-3 hidden text-sm font-light leading-relaxed text-muted md:block">{pick(project.summary, lang)}</p>
 
         {project.metrics?.length > 0 && (
-          <p className="mt-4 font-mono text-[0.72rem] font-light text-champagne">
+          <p className="mt-4 hidden font-mono text-[0.72rem] font-light text-champagne md:block">
             {project.metrics[0].value} · {pick(project.metrics[0].label, lang)}
           </p>
         )}
 
-        <ul className="mt-5 flex flex-wrap gap-1.5">
+        <ul className="mt-5 hidden flex-wrap gap-1.5 md:flex">
           {project.stack.slice(0, 4).map((s, i) => (
             // eslint-disable-next-line react/no-array-index-key
             <li key={i} className="chip">
@@ -103,7 +109,7 @@ const ProjectCard = ({ project, index, categoryLabel, lang, t, onOpen }) => (
           {project.stack.length > 4 && <li className="chip">+{project.stack.length - 4}</li>}
         </ul>
 
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[0.8rem] font-light tracking-wide text-accent/80 transition-colors group-hover:text-accent">
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[0.72rem] font-light tracking-wide text-accent/80 transition-colors group-hover:text-accent md:pt-6 md:text-[0.8rem]">
           {t('projects.details')}
           <LuArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </span>
@@ -244,6 +250,8 @@ const ProjectsSection = () => {
   const categoryLabel = useMemo(() => Object.fromEntries(projectCategories.map((c) => [c.key, c.label])), [projectCategories]);
   const [filter, setFilter] = useState('all');
   const [page, setPage] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const mobile = perPage === 0;
   // `selectedId` se conserva al cerrar para que la animación de salida no quede vacía.
   const [selectedId, setSelectedId] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -260,13 +268,22 @@ const ProjectsSection = () => {
   }, [projects]);
 
   const filtered = filter === 'all' ? projects : projects.filter((p) => p.categories.includes(filter));
-  const pages = Math.max(1, Math.ceil(filtered.length / perPage));
+  const pages = mobile ? 1 : Math.max(1, Math.ceil(filtered.length / perPage));
   const current = Math.min(page, pages - 1);
-  const visible = filtered.slice(current * perPage, current * perPage + perPage);
+  const visible = mobile
+    ? filtered.slice(0, expanded ? filtered.length : MOBILE_INITIAL)
+    : filtered.slice(current * perPage, current * perPage + perPage);
+  const canExpand = mobile && filtered.length > MOBILE_INITIAL;
 
   const selectFilter = (key) => {
     setFilter(key);
     setPage(0);
+    setExpanded(false);
+  };
+  const toggleExpanded = () => {
+    // Al contraer, se vuelve al inicio de la grilla para no quedar perdido más abajo.
+    if (expanded) document.getElementById('proyectos-grid')?.scrollIntoView?.({ block: 'start' });
+    setExpanded((v) => !v);
   };
   const go = (next) => setPage((next + pages) % pages);
   const pad = (n) => String(n).padStart(2, '0');
@@ -313,7 +330,7 @@ const ProjectsSection = () => {
       {filtered.length === 0 ? (
         <p className="text-muted">{t('projects.empty')}</p>
       ) : (
-        <div data-z-item>
+        <div data-z-item id="proyectos-grid" className="scroll-mt-28">
           <AnimatePresence mode="wait" initial={false}>
             <motion.ul
               key={`${filter}-${current}-${perPage}`}
@@ -321,7 +338,7 @@ const ProjectsSection = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              className="grid auto-rows-fr grid-cols-2 gap-3 sm:gap-4 md:gap-6 lg:grid-cols-3"
             >
               {visible.map((project) => (
                 <ProjectCard
@@ -336,6 +353,15 @@ const ProjectsSection = () => {
               ))}
             </motion.ul>
           </AnimatePresence>
+
+          {canExpand && (
+            <div className="mt-8 flex justify-center">
+              <button type="button" onClick={toggleExpanded} aria-expanded={expanded} aria-controls="proyectos-grid" className="btn-secondary">
+                {expanded ? t('projects.showLess') : t('projects.showMore', { count: filtered.length - MOBILE_INITIAL })}
+                <LuChevronDown className={`h-4 w-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+              </button>
+            </div>
+          )}
 
           {pages > 1 && (
             <nav aria-label={t('projects.pagesLabel')} className="mt-10 flex items-center justify-center gap-5">

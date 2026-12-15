@@ -67,8 +67,62 @@ El formulario envía a la función serverless `api/contact.js`, que reenvía cad
 | `RESEND_API_KEY` | Sí | API key de Resend (`re_…`), con permiso *Sending access*. |
 | `CONTACT_TO_EMAIL` | No | Bandeja que recibe los mensajes (por defecto `fov.cruz@gmail.com`; acepta varias separadas por coma). |
 | `CONTACT_FROM_EMAIL` | No | Remitente (por defecto `Portafolio Fabian Cruz <portafolio@krondata.cl>`). El dominio debe estar verificado en Resend → Domains. |
-| `N8N_CONTACT_WEBHOOK_URL` | No | Webhook de n8n que recibe `{ name, email, message, lang, source, sentAt }` en JSON (por ejemplo, para avisar por Telegram). |
+| `N8N_CONTACT_WEBHOOK_URL` | No | URL de producción del webhook de n8n (ver la sección siguiente). |
+| `N8N_WEBHOOK_SECRET` | No | Clave compartida que se envía en la cabecera `X-Webhook-Secret` para que n8n rechace llamadas ajenas. |
 
 - Antispam: campo *honeypot* oculto, validación de formato de correo y límites de largo en el servidor.
 - Si falta `RESEND_API_KEY`, la función responde error y el sitio muestra el mensaje de "no se pudo enviar".
 - En local, `npm start` no ejecuta las funciones de `api/`; usa `vercel dev` para probar el formulario.
+
+## Alertas en Telegram con n8n
+
+Cada mensaje del formulario puede llegarte al instante por Telegram. `api/contact.js` envía este JSON por `POST` a `N8N_CONTACT_WEBHOOK_URL`:
+
+```json
+{
+  "source": "portfolio-fcruz",
+  "name": "Ana Pérez",
+  "email": "ana@empresa.cl",
+  "message": "Hola, quisiera cotizar…",
+  "lang": "es",
+  "timestamp": "2026-12-15T10:32:04-03:00",
+  "timestampText": "15 de diciembre de 2026, 10:32",
+  "timestampUtc": "2026-12-15T13:32:04.000Z"
+}
+```
+
+`timestamp` va en hora de Chile (`America/Santiago`, con el desfase real de verano o invierno). Si existe `N8N_WEBHOOK_SECRET`, la petición incluye la cabecera `X-Webhook-Secret`. El aviso tiene 3 segundos de límite: si n8n falla o tarda, el correo por Resend se envía igual.
+
+### 1. Crear el bot de Telegram
+
+1. En Telegram, abre **@BotFather**, envía `/newbot` y sigue los pasos. Copia el **token** del bot.
+2. Escríbele cualquier mensaje a tu bot (si no, no puede escribirte).
+3. Obtén tu **Chat ID**: abre `https://api.telegram.org/bot<TOKEN>/getUpdates` en el navegador y copia `result[0].message.chat.id`. Para un grupo, agrega el bot al grupo y repite (el ID de un grupo empieza con `-`).
+
+### 2. Workflow de 2 nodos en n8n
+
+1. **Webhook** (nodo disparador)
+   - *HTTP Method:* `POST` · *Path:* por ejemplo `portfolio-contacto` · *Respond:* `Immediately`.
+   - *Authentication:* `Header Auth` → crea una credencial con *Name* `X-Webhook-Secret` y *Value* igual a `N8N_WEBHOOK_SECRET`. (Si no usarás secreto, deja `None`.)
+2. **Telegram** → *Send Message*
+   - *Credential:* crea una credencial *Telegram API* con el token de @BotFather.
+   - *Chat ID:* tu Chat ID.
+   - *Text* (modo expresión):
+
+     ```
+     📩 Nuevo contacto desde el portafolio
+     👤 {{ $json.body.name }}
+     ✉️ {{ $json.body.email }}
+     🕒 {{ $json.body.timestampText }}
+
+     {{ $json.body.message }}
+     ```
+
+   - En *Additional Fields*, desactiva *Append n8n Attribution* para un mensaje limpio.
+3. Conecta **Webhook → Telegram**, guarda y **activa** el workflow (interruptor *Active*). Solo con el workflow activo funciona la *Production URL*.
+
+### 3. Conectar con Vercel
+
+1. En el nodo Webhook copia la **Production URL** (no la *Test URL*), por ejemplo `https://n8n.tudominio.cl/webhook/portfolio-contacto`.
+2. En Vercel → **Settings → Environment Variables** agrega `N8N_CONTACT_WEBHOOK_URL` con esa URL y, si configuraste Header Auth, `N8N_WEBHOOK_SECRET` con la misma clave.
+3. Haz **Redeploy** y envía un mensaje de prueba desde el sitio. En n8n → *Executions* verás cada llamada; si no llega nada, revisa los logs de la función `api/contact` en Vercel (registra el estado HTTP que devolvió n8n).

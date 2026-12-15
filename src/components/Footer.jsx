@@ -14,7 +14,7 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 border-t border-line/15 pb-28 pt-14 lg:pb-14" role="contentinfo">
+    <footer className="relative z-10 border-t border-line/15 pb-28 pt-14 lg:px-16 lg:pb-14 xl:px-20" role="contentinfo">
       <div className="container-page grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <p className="font-display text-xl font-extralight text-accent">{profile.name}</p>
@@ -27,9 +27,9 @@ const Footer = () => {
                   {...(/^(mailto:|tel:)/.test(ch.href) ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                   aria-label={pick(ch.label, lang)}
                   title={pick(ch.label, lang)}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-line/15 bg-canvas text-accent/75 transition-colors duration-300 hover:border-accent/60 hover:text-accent"
+                  className="glow-edge grid h-11 w-11 place-items-center rounded-full border border-line/15 bg-canvas text-accent/75 transition-colors duration-300 hover:border-accent/60 hover:text-accent"
                 >
-                  <Icon name={ch.icon} className="h-[1.1rem] w-[1.1rem]" />
+                  <Icon name={ch.icon} className="h-[1.3rem] w-[1.3rem]" />
                 </a>
               </li>
             ))}

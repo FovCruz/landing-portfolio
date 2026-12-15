@@ -20,7 +20,7 @@ import './i18n';
  * Scroll nativo + motor Z-Axis (ZAxisStage). Las capas `position: fixed` (Navbar, SocialIcons,
  * CVViewerModal y los modales en portal) quedan fuera del stage transformado en 3D.
  */
-/** Micro-interacciones globales (aura y spotlight de bordes; sin movimiento de elementos). */
+/** Micro-interacciones globales (bordes que se iluminan por proximidad; sin movimiento ni luz en el cursor). */
 const AuthorInteractions = () => {
   useAuthorInteractions();
   return null;

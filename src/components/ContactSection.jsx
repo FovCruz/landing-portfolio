@@ -13,23 +13,30 @@ import { AddButton, AdminButton, EditActions } from './edit/Editable';
 const CONTACT_ENDPOINT = '/api/contact';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const Field = ({ id, label, error, as = 'input', className = '', ...props }) => {
+/**
+ * Campo minimalista: sin etiqueta visible (la etiqueta queda solo para lectores de pantalla),
+ * placeholder descriptivo y contorno de 1px que se ilumina en #fdc al enfocar o acercar el mouse.
+ */
+const Field = ({ id, label, placeholder, error, as = 'input', className = '', ...props }) => {
   const Tag = as;
   return (
     <div className={`relative flex flex-col ${className}`}>
-      <label htmlFor={id} className="mb-2 block font-mono text-[0.64rem] font-light uppercase tracking-[0.22em] text-champagne">
+      <label htmlFor={id} className="sr-only">
         {label}
       </label>
-      <Tag
-        id={id}
-        name={id}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : undefined}
-        className={`w-full rounded-xl border bg-accent/[0.02] px-4 py-3 text-[0.95rem] font-light text-ink placeholder:text-muted/50 outline-none transition-[border-color,background-color] duration-300 focus:border-accent/70 focus:bg-accent/[0.04] ${
-          error ? 'border-red-400/70' : 'border-line/20 hover:border-line/35'
-        } ${as === 'textarea' ? 'min-h-[10rem] resize-y' : ''}`}
-        {...props}
-      />
+      <div className="glow-edge rounded-xl">
+        <Tag
+          id={id}
+          name={id}
+          placeholder={placeholder}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className={`block w-full rounded-xl border bg-accent/[0.015] px-5 py-4 text-[0.98rem] font-light tracking-wide text-ink outline-none transition-[border-color,background-color] duration-300 placeholder:font-extralight placeholder:tracking-wide placeholder:text-muted/60 focus:border-accent/70 focus:bg-accent/[0.035] ${
+            error ? 'border-red-400/70' : 'border-line/20 hover:border-line/35'
+          } ${as === 'textarea' ? 'min-h-[11rem] resize-y' : ''}`}
+          {...props}
+        />
+      </div>
       {error && (
         <p id={`${id}-error`} className="mt-1.5 text-xs font-light text-red-400">
           {error}
@@ -111,19 +118,28 @@ const ContactSection = () => {
 
   return (
     <SectionWrapper id="contacto" tkey="contact">
-      <form onSubmit={onSubmit} noValidate data-z-item className="relative mx-auto flex max-w-2xl flex-col gap-6">
-        <div className="grid gap-6 sm:grid-cols-2">
-          <Field id="name" label={t('contact.name')} value={form.name} onChange={onChange} error={errors.name} autoComplete="name" />
-          <Field id="email" type="email" label={t('contact.email')} value={form.email} onChange={onChange} error={errors.email} autoComplete="email" />
+      <form onSubmit={onSubmit} noValidate data-z-item className="relative mx-auto flex max-w-5xl flex-col gap-5">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field id="name" label={t('contact.name')} placeholder={t('contact.phName')} value={form.name} onChange={onChange} error={errors.name} autoComplete="name" />
+          <Field
+            id="email"
+            type="email"
+            label={t('contact.email')}
+            placeholder={t('contact.phEmail')}
+            value={form.email}
+            onChange={onChange}
+            error={errors.email}
+            autoComplete="email"
+          />
         </div>
-        <Field id="message" as="textarea" label={t('contact.message')} value={form.message} onChange={onChange} error={errors.message} />
+        <Field id="message" as="textarea" label={t('contact.message')} placeholder={t('contact.phMessage')} value={form.message} onChange={onChange} error={errors.message} />
         {/* Honeypot anti-spam: invisible para personas y lectores de pantalla. */}
         <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
           <label htmlFor="website">Website</label>
           <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={onChange} />
         </div>
         <div className="flex flex-col items-center gap-3 pt-2">
-          <button type="submit" className="btn-primary min-w-[12rem]" disabled={sending}>
+          <button type="submit" className="btn-primary min-w-[14rem]" disabled={sending}>
             <LuSend className="h-4 w-4" aria-hidden="true" />
             {sending ? t('contact.sending') : t('contact.send')}
           </button>
@@ -158,7 +174,7 @@ const ContactSection = () => {
                   rel={external ? 'noopener noreferrer' : undefined}
                   className="group flex items-start gap-4 px-2 py-6 sm:px-5"
                 >
-                  <Icon name={ch.icon} className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                  <Icon name={ch.icon} className="mt-0.5 h-6 w-6 shrink-0 text-accent" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-[0.98rem] font-light text-accent">{pick(ch.label, lang)}</span>
                     <span className="mt-0.5 block text-xs font-light text-muted">{pick(ch.description, lang)}</span>

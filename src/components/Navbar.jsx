@@ -15,6 +15,7 @@ import {
 } from 'react-icons/lu';
 import { usePreferences } from '../context/AppContext';
 import { FlagCL, FlagUK } from './ui/Flags';
+import BrandLogo from './ui/BrandLogo';
 
 /** Orden del menú = orden de las secciones en la página. */
 export const NAV_ITEMS = [
@@ -26,7 +27,6 @@ export const NAV_ITEMS = [
   { id: 'contacto', key: 'nav.contact', icon: LuMail },
 ];
 
-export const BRAND_GIF = `${process.env.PUBLIC_URL}/brand/logo-anim.gif`;
 
 /** Sección visible actualmente (para resaltar el enlace activo). */
 const useActiveSection = (ids) => {
@@ -68,11 +68,10 @@ export const PreferenceControls = ({ tooltipBelow = true }) => {
       <button
         type="button"
         onClick={cycleFontSize}
-        className="icon-btn group"
-       
+        className="icon-btn group h-11 w-11"
         aria-label={t('a11y.fontCycle', { size: sizeName })}
       >
-        <span className="font-display text-[0.95rem] font-light leading-none tracking-tight" aria-hidden="true">
+        <span className="font-display text-[1.05rem] font-light leading-none tracking-tight" aria-hidden="true">
           A<span className="text-[0.72em]">a</span>
         </span>
         <span className={`tooltip ${tipPos}`} aria-hidden="true">
@@ -83,21 +82,20 @@ export const PreferenceControls = ({ tooltipBelow = true }) => {
       <button
         type="button"
         onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
-        className="icon-btn group overflow-visible"
-       
+        className="icon-btn group h-11 w-11 overflow-visible"
         aria-label={langLabel}
         lang={lang === 'es' ? 'en' : 'es'}
       >
         <span className="overflow-hidden rounded-[3px] ring-1 ring-line/20">
-          {lang === 'es' ? <FlagCL className="block h-3.5 w-5" /> : <FlagUK className="block h-3.5 w-[1.4rem]" />}
+          {lang === 'es' ? <FlagCL className="block h-4 w-6" /> : <FlagUK className="block h-4 w-[1.6rem]" />}
         </span>
         <span className={`tooltip ${tipPos}`} aria-hidden="true">
           {lang === 'es' ? 'Español' : 'English'}
         </span>
       </button>
 
-      <button type="button" onClick={toggleTheme} className="icon-btn group" aria-label={themeLabel}>
-        {theme === 'dark' ? <LuSun className="h-[1.05rem] w-[1.05rem]" aria-hidden="true" /> : <LuMoon className="h-[1.05rem] w-[1.05rem]" aria-hidden="true" />}
+      <button type="button" onClick={toggleTheme} className="icon-btn group h-11 w-11" aria-label={themeLabel}>
+        {theme === 'dark' ? <LuSun className="h-[1.2rem] w-[1.2rem]" aria-hidden="true" /> : <LuMoon className="h-[1.2rem] w-[1.2rem]" aria-hidden="true" />}
         <span className={`tooltip ${tipPos}`} aria-hidden="true">
           {themeLabel}
         </span>
@@ -109,11 +107,11 @@ export const PreferenceControls = ({ tooltipBelow = true }) => {
 const Brand = ({ onClick }) => {
   const { t } = useTranslation();
   return (
-    <a href="#inicio" className="group flex items-center gap-3" onClick={onClick} aria-label={t('brand.line1')}>
-      <img src={BRAND_GIF} alt="" width="40" height="40" className="h-10 w-10 rounded-full object-cover" />
+    <a href="#inicio" className="group flex min-w-0 items-center gap-3 justify-self-start" onClick={onClick} aria-label={t('brand.line1')}>
+      <BrandLogo className="h-11 w-11 shrink-0" />
       <span className="flex flex-col leading-tight" aria-hidden="true">
-        <span className="font-display text-[0.95rem] font-light tracking-wide text-accent">{t('brand.line1')}</span>
-        <span className="font-mono text-[0.62rem] font-light tracking-wide text-accent/70">{t('brand.line2')}</span>
+        <span className="font-display text-[1rem] font-light tracking-wide text-accent">{t('brand.line1')}</span>
+        <span className="mt-0.5 font-mono text-[0.62rem] font-light tracking-wide text-accent/70">{t('brand.line2')}</span>
       </span>
     </a>
   );
@@ -158,7 +156,9 @@ const Navbar = () => {
           scrolled || open ? 'glass !border-x-0 !border-t-0 border-line/10' : 'border-transparent bg-transparent'
         }`}
       >
-        <div className="mx-auto flex h-[4.25rem] w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+        {/* Mismos bordes que las barras laterales fijas (left/right-5 · xl:8): logo sobre la columna de
+            iconos izquierda, controles sobre la del correo, y el menú centrado exacto en la página. */}
+        <div className="grid h-[4.5rem] w-full grid-cols-[1fr_auto] items-center gap-4 px-5 xl:grid-cols-[1fr_auto_1fr] xl:px-8">
           <Brand onClick={() => setOpen(false)} />
 
           <ul className="hidden items-center xl:flex">
@@ -167,25 +167,25 @@ const Navbar = () => {
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? 'true' : undefined}
-                  className={`nav-link flex items-center gap-2 px-3 py-2 text-[0.85rem] font-light tracking-wide transition-colors duration-300 ${
+                  className={`nav-link flex items-center gap-2 px-2.5 py-2 text-[0.85rem] font-light leading-none tracking-wide 2xl:px-3.5 transition-colors duration-300 ${
                     active === id ? 'text-accent' : 'text-accent/70 hover:text-accent'
                   }`}
                 >
-                  <ItemIcon className="h-[0.95rem] w-[0.95rem] opacity-80" aria-hidden="true" />
+                  <ItemIcon className="h-[1.1rem] w-[1.1rem] opacity-80" aria-hidden="true" />
                   {t(key)}
                 </a>
               </li>
             ))}
           </ul>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 justify-self-end">
             <div className="hidden sm:block">
               <PreferenceControls />
             </div>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="icon-btn h-10 w-10 xl:hidden"
+              className="icon-btn h-11 w-11 xl:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t('a11y.closeMenu') : t('a11y.openMenu')}
@@ -204,7 +204,7 @@ const Navbar = () => {
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden border-t border-line/10 xl:hidden"
             >
-              <div className="mx-auto max-w-7xl space-y-5 px-5 py-5 sm:px-8">
+              <div className="space-y-5 px-5 py-5 sm:px-8">
                 <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3">
                   {NAV_ITEMS.map(({ id, key, icon: ItemIcon }) => (
                     <li key={id}>
@@ -216,7 +216,7 @@ const Navbar = () => {
                           active === id ? 'text-accent' : 'text-accent/70'
                         }`}
                       >
-                        <ItemIcon className="h-4 w-4" aria-hidden="true" />
+                        <ItemIcon className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
                         {t(key)}
                       </a>
                     </li>

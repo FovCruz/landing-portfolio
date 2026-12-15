@@ -599,7 +599,8 @@ const content = {
         "PostgreSQL",
         "Telegram Bot API"
       ],
-      "links": {}
+      "links": {},
+      "image": "projects/illustrations/sre-observability.svg"
     },
     {
       "id": "knowledge-base",
@@ -650,7 +651,8 @@ const content = {
         "MySQL/MariaDB",
         "ITIL v4"
       ],
-      "links": {}
+      "links": {},
+      "image": "projects/illustrations/knowledge-base.svg"
     },
     {
       "id": "raffles-saas",
@@ -703,7 +705,8 @@ const content = {
         "Webpay Plus",
         "Docker"
       ],
-      "links": {}
+      "links": {},
+      "image": "projects/illustrations/raffles-saas.svg"
     },
     {
       "id": "atomia",
@@ -748,7 +751,8 @@ const content = {
         "Tailwind CSS",
         "UI/UX"
       ],
-      "links": {}
+      "links": {},
+      "image": "projects/illustrations/atomia.svg"
     },
     {
       "id": "legal-realestate",
@@ -797,7 +801,8 @@ const content = {
         "JavaScript",
         "CSS3"
       ],
-      "links": {}
+      "links": {},
+      "image": "projects/illustrations/legal-realestate.svg"
     },
     {
       "id": "playlist-extractor",
@@ -847,7 +852,8 @@ const content = {
           "en": "Automation"
         }
       ],
-      "links": {}
+      "links": {},
+      "image": "projects/illustrations/playlist-extractor.svg"
     },
     {
       "id": "cnc",

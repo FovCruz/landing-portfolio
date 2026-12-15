@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { LuArrowLeft, LuKeyRound, LuLoader2, LuLogIn } from 'react-icons/lu';
 import BackgroundWrapper from '../components/BackgroundWrapper';
-import { BRAND_GIF } from '../components/Navbar';
+import BrandLogo from '../components/ui/BrandLogo';
 import { AppProvider } from '../context/AppContext';
 import { DEV_CREDENTIALS, authMode, login } from './auth';
 import { REPO } from './github';
@@ -59,7 +59,7 @@ const LoginForm = ({ onSuccess, onBack }) => {
     <main className="grid min-h-screen place-items-center px-5 py-16">
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center text-center">
-          <img src={BRAND_GIF} alt="" className="h-14 w-14 rounded-full object-cover" />
+          <BrandLogo className="h-14 w-14" />
           <p className="eyebrow mt-6">
             <span className="h-px w-8 bg-accent/50" aria-hidden="true" />
             Administración

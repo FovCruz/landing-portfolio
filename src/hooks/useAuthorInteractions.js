@@ -1,18 +1,18 @@
 import { useEffect } from 'react';
 
 /**
- * Micro-interacciones reactivas al mouse, sin re-renders de React (todo por rAF + variables CSS):
+ * Bordes que se iluminan por proximidad del mouse, sin re-renders de React (rAF + variables CSS).
  *
- * - Aura:       `.cursor-aura` sigue al cursor con inercia (--aura-x / --aura-y).
- * - Spotlight:  cada `.spot` visible recibe --mx / --my (cursor relativo a su caja); el CSS dibuja
- *               un borde que se ilumina en #fdc al pasar cerca (no solo encima).
- *
- * Ningún elemento se desplaza, escala ni rota con el mouse: solo cambian color / brillo de bordes.
+ * Cada elemento con borde visible en pantalla (`.spot`, botones `.btn*`, `.icon-btn`, `.glow-edge`) recibe
+ * --mx / --my = posición del cursor relativa a su caja. El CSS pinta un degradado radial #fdc
+ * enmascarado al contorno de 1px, así que solo se ilumina el borde: no hay halo ni luz en el cursor
+ * y ningún elemento se desplaza, escala ni rota.
  *
  * Solo se activa con puntero fino (mouse/trackpad) y sin `prefers-reduced-motion`.
  */
+export const GLOW_SELECTOR = '.spot, .btn, .btn-primary, .btn-secondary, .btn-ghost, .icon-btn, .glow-edge';
 const FAR = '-100rem';
-const SPOT_RANGE = 320; // px alrededor de la caja dentro de los cuales se calcula el brillo
+const RANGE = 280; // px alrededor de la caja dentro de los cuales el borde empieza a iluminarse
 
 const useAuthorInteractions = () => {
   useEffect(() => {
@@ -21,14 +21,16 @@ const useAuthorInteractions = () => {
     if (!finePointer || !reduced) return undefined;
 
     const root = document.documentElement;
-    const aura = document.querySelector('.cursor-aura');
-    const visible = new Set(); // .spot en pantalla
+    const visible = new Set();
     let x = -9999;
     let y = -9999;
-    let ax = x;
-    let ay = y;
     let frame = 0;
     let enabled = false;
+
+    const reset = (el) => {
+      el.style.setProperty('--mx', FAR);
+      el.style.setProperty('--my', FAR);
+    };
 
     const io = new IntersectionObserver(
       (entries) =>
@@ -36,8 +38,7 @@ const useAuthorInteractions = () => {
           if (entry.isIntersecting) visible.add(entry.target);
           else {
             visible.delete(entry.target);
-            entry.target.style.setProperty('--mx', FAR);
-            entry.target.style.setProperty('--my', FAR);
+            reset(entry.target);
           }
         }),
       { rootMargin: '120px' }
@@ -45,7 +46,7 @@ const useAuthorInteractions = () => {
 
     const observed = new WeakSet();
     const scan = () => {
-      document.querySelectorAll('.spot').forEach((el) => {
+      document.querySelectorAll(GLOW_SELECTOR).forEach((el) => {
         if (!observed.has(el)) {
           observed.add(el);
           io.observe(el);
@@ -60,23 +61,18 @@ const useAuthorInteractions = () => {
 
     const tick = () => {
       frame = 0;
-      // Aura con inercia
-      ax += (x - ax) * 0.18;
-      ay += (y - ay) * 0.18;
-      if (aura) {
-        aura.style.setProperty('--aura-x', `${ax.toFixed(1)}px`);
-        aura.style.setProperty('--aura-y', `${ay.toFixed(1)}px`);
-      }
-
       visible.forEach((el) => {
+        if (!el.isConnected) {
+          visible.delete(el);
+          return;
+        }
         const r = el.getBoundingClientRect();
-        const near =
-          x > r.left - SPOT_RANGE && x < r.right + SPOT_RANGE && y > r.top - SPOT_RANGE && y < r.bottom + SPOT_RANGE;
-        el.style.setProperty('--mx', near ? `${(x - r.left).toFixed(0)}px` : FAR);
-        el.style.setProperty('--my', near ? `${(y - r.top).toFixed(0)}px` : FAR);
+        const near = x > r.left - RANGE && x < r.right + RANGE && y > r.top - RANGE && y < r.bottom + RANGE;
+        if (near) {
+          el.style.setProperty('--mx', `${(x - r.left).toFixed(0)}px`);
+          el.style.setProperty('--my', `${(y - r.top).toFixed(0)}px`);
+        } else reset(el);
       });
-
-      if (Math.abs(x - ax) > 0.5 || Math.abs(y - ay) > 0.5) frame = requestAnimationFrame(tick);
     };
 
     const schedule = () => {

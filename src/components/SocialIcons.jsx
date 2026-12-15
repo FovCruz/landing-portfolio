@@ -35,7 +35,7 @@ const SocialIcons = () => {
     sidebar: ch.sidebar !== false,
     label: pick(ch.label, lang),
     href: ch.href,
-    icon: <Icon name={ch.icon} className="h-[1.1rem] w-[1.1rem]" />,
+    icon: <Icon name={ch.icon} className="h-[1.3rem] w-[1.3rem]" />,
   });
   // Orden de la barra lateral (desktop): GitHub, LinkedIn, Correo, WhatsApp, (otros marcados) | Descargar CV, Ver CV.
   const sideOrder = ['github', 'linkedin', 'email', 'whatsapp'];
@@ -43,13 +43,13 @@ const SocialIcons = () => {
   const channelActions = [...channels].sort((a, b) => rank(a) - rank(b)).map(toAction);
   const actions = [
     ...channelActions,
-    { key: 'cv-download', label: t('hero.downloadCV'), href: cvUrl, download: true, icon: <LuDownload className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" /> },
-    { key: 'cv-view', label: t('hero.viewCV'), onClick: openCV, icon: <LuEye className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" /> },
+    { key: 'cv-download', label: t('hero.downloadCV'), href: cvUrl, download: true, icon: <LuDownload className="h-[1.3rem] w-[1.3rem]" aria-hidden="true" /> },
+    { key: 'cv-view', label: t('hero.viewCV'), onClick: openCV, icon: <LuEye className="h-[1.3rem] w-[1.3rem]" aria-hidden="true" /> },
   ];
   const sideActions = actions.filter((a) => a.sidebar !== false);
 
   const itemClass = (key) =>
-    'group relative grid h-10 w-10 place-items-center rounded-full text-accent/70 transition-colors duration-300 hover:text-accent';
+    'group relative grid h-11 w-11 place-items-center rounded-full text-accent/70 transition-colors duration-300 hover:text-accent';
 
   const renderAction = (a, withLabel = false) => {
     const content = (
@@ -100,7 +100,7 @@ const SocialIcons = () => {
   return (
     <>
       {/* Desktop: barra lateral izquierda (iconos + línea vertical fina) */}
-      <nav aria-label={t('a11y.social')} className="fixed bottom-0 left-5 z-40 hidden flex-col items-center gap-5 lg:flex xl:left-8">
+      <nav aria-label={t('a11y.social')} className="fixed bottom-0 left-5 z-40 hidden w-11 flex-col items-center gap-5 lg:flex xl:left-8">
         <ul className="flex flex-col items-center gap-1">
           {sideActions.map((a) => (
             <React.Fragment key={a.key}>
@@ -113,7 +113,7 @@ const SocialIcons = () => {
       </nav>
 
       {/* Desktop: correo vertical a la derecha + línea */}
-      <div className="fixed bottom-0 right-5 z-40 hidden flex-col items-center gap-5 lg:flex xl:right-8">
+      <div className="fixed bottom-0 right-5 z-40 hidden w-11 flex-col items-center gap-5 lg:flex xl:right-8">
         <a
           href={`mailto:${contact.email}`}
           className="font-mono text-[0.72rem] font-light tracking-[0.24em] text-accent/70 transition-colors duration-300 [writing-mode:vertical-rl] hover:text-accent"

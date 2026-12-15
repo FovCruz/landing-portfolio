@@ -20,7 +20,12 @@
     --champagne: 140 100 58;
     --on-accent: 250 247 242;
     --success: 21 128 61;
-    --aura: 166 120 60;
+    /* Logo </>: bronce/oro oscuro sobre marfil */
+    --logo-1: #c99a52;
+    --logo-2: #9a6a2c;
+    --logo-3: #805226;
+    --logo-4: #5e3a17;
+    --logo-shine: 0.35;
     color-scheme: light;
   }
 
@@ -36,7 +41,12 @@
     --champagne: 230 199 156; /* #e6c79c */
     --on-accent: 11 14 20;
     --success: 134 239 172;
-    --aura: 255 221 204;
+    /* Logo </>: dorado metálico + #fdc */
+    --logo-1: #fff1e6;
+    --logo-2: #ffddcc;
+    --logo-3: #e6c79c;
+    --logo-4: #b8892e;
+    --logo-shine: 0.55;
     color-scheme: dark;
   }
 
@@ -159,7 +169,7 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Fondo fijo atmosférico + aura que sigue al cursor                   */
+/* Fondo fijo atmosférico: lienzo limpio, sin líneas ni luz en el cursor */
 /* ------------------------------------------------------------------ */
 .bg-stage {
   position: fixed;
@@ -173,46 +183,16 @@
     rgb(var(--canvas));
 }
 
-/* Hairlines verticales muy sutiles: retícula editorial, no cuadrícula de plantilla. */
-.bg-stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(90deg, rgb(var(--line) / 0.035) 1px, transparent 1px);
-  background-size: calc(100% / 6) 100%;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
-}
-
-.cursor-aura {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 1;
-  width: 34rem;
-  height: 34rem;
-  margin: -17rem 0 0 -17rem;
-  border-radius: 9999px;
-  pointer-events: none;
-  background: radial-gradient(circle, rgb(var(--aura) / 0.075), rgb(var(--aura) / 0.025) 35%, transparent 65%);
-  transform: translate3d(var(--aura-x, -100vw), var(--aura-y, -100vh), 0);
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  will-change: transform;
-}
-html[data-pointer='fine'] .cursor-aura {
-  opacity: 1;
-}
-
 /* ------------------------------------------------------------------ */
-/* Spotlight de bordes: --mx/--my los escribe useAuthorInteractions     */
-/* (coordenadas del cursor relativas a cada .spot visible).            */
+/* Bordes que se iluminan por proximidad del mouse (sin luz en el cursor) */
+/* --mx/--my los escribe useAuthorInteractions: coordenadas del cursor */
+/* relativas a cada elemento visible. Solo se ilumina el contorno 1px.  */
 /* ------------------------------------------------------------------ */
 /* :where() = especificidad 0, para no anular utilidades como `sticky` o `absolute`. */
-:where(.spot) {
+:where(.spot, .btn, .btn-primary, .btn-secondary, .btn-ghost, .icon-btn, .glow-edge) {
   position: relative;
 }
-.spot::before {
+:is(.spot, .btn, .btn-primary, .btn-secondary, .btn-ghost, .icon-btn, .glow-edge)::before {
   content: '';
   position: absolute;
   inset: -1px;
@@ -227,10 +207,58 @@ html[data-pointer='fine'] .cursor-aura {
   opacity: 0;
   transition: opacity 0.5s ease;
 }
-html[data-pointer='fine'] .spot::before {
+html[data-pointer='fine'] :is(.spot, .btn, .btn-primary, .btn-secondary, .btn-ghost, .icon-btn, .glow-edge)::before {
   opacity: 1;
 }
+/* Botones con relleno al hover: el contorno ya está iluminado, no se duplica. */
+:is(.btn-primary, .btn-secondary):hover::before {
+  opacity: 0 !important;
+}
 
+
+/* ------------------------------------------------------------------ */
+/* Logo </> animado (BrandLogo): mismo ciclo que el GIF original        */
+/* ------------------------------------------------------------------ */
+.brand-logo__left,
+.brand-logo__right,
+.brand-logo__slash {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.brand-logo__left {
+  animation-name: brand-spin-cw;
+}
+.brand-logo__right {
+  animation-name: brand-spin-ccw;
+}
+.brand-logo__slash {
+  animation-name: brand-slash;
+}
+@keyframes brand-spin-cw {
+  0%, 12% { transform: rotate(0deg); }
+  40%, 100% { transform: rotate(360deg); }
+}
+@keyframes brand-spin-ccw {
+  0%, 12% { transform: rotate(0deg); }
+  40%, 100% { transform: rotate(-360deg); }
+}
+@keyframes brand-slash {
+  0%, 38% { transform: scale(0.02); opacity: 0; }
+  40% { opacity: 1; }
+  54%, 82% { transform: scale(1); opacity: 1; }
+  97%, 100% { transform: scale(0.02); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo__left,
+  .brand-logo__right,
+  .brand-logo__slash {
+    animation: none;
+  }
+  .brand-logo > g > g:last-child {
+    display: none;
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* Navbar: subrayado animado fino                                      */
@@ -473,8 +501,7 @@ html[data-pointer='fine'] .spot::before {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .cursor-aura,
-  .spot::before {
+  :is(.spot, .btn, .btn-primary, .btn-secondary, .btn-ghost, .icon-btn, .glow-edge)::before {
     display: none;
   }
 }

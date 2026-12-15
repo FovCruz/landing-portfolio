@@ -83,7 +83,9 @@
     "privateSubject": "Revisión técnica",
     "privateShort": "Caso privado",
     "page": "Página {{page}} de {{total}}",
-    "pagesLabel": "Paginación de proyectos"
+    "pagesLabel": "Paginación de proyectos",
+    "showMore": "Ver más proyectos ({{count}})",
+    "showLess": "Ver menos"
   },
   "skills": {
     "eyebrow": "Conocimientos y formación",
@@ -128,7 +130,10 @@
     "ch_company": "Consultoría tecnológica",
     "statusSending": "Enviando tu mensaje…",
     "statusSuccess": "Mensaje enviado. Te responderé a la brevedad.",
-    "statusError": "No se pudo enviar. Inténtalo de nuevo o escríbeme por correo o WhatsApp."
+    "statusError": "No se pudo enviar. Inténtalo de nuevo o escríbeme por correo o WhatsApp.",
+    "phName": "Tu nombre",
+    "phEmail": "Tu correo electrónico",
+    "phMessage": "Cuéntame sobre tu proyecto, vacante o idea…"
   },
   "cv": {
     "title": "Currículum vitae",

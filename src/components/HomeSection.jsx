@@ -1,7 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { LuCalendarDays, LuDownload, LuEye, LuImagePlus, LuUserCog } from 'react-icons/lu';
-import TechTicker from './TechTicker';
 import { useCV, usePreferences } from '../context/AppContext';
 import { useAsset, useContent, useEditor } from '../context/ContentContext';
 import { AdminButton, Editable } from './edit/Editable';
@@ -78,7 +77,7 @@ const HomeSection = () => {
       id="inicio"
       data-z-section="inicio"
       aria-labelledby="inicio-title"
-      className="relative flex min-h-screen flex-col justify-between gap-16 pb-12 pt-28 sm:pt-32"
+      className="relative flex min-h-screen flex-col justify-center pb-16 pt-28 sm:pb-20 sm:pt-32"
     >
       <div className="container-page grid flex-1 items-center gap-14 lg:grid-cols-[1.08fr_0.92fr]">
         <div data-z-item className="order-2 text-center lg:order-1 lg:text-left">
@@ -132,7 +131,6 @@ const HomeSection = () => {
         </div>
       </div>
 
-      <TechTicker />
     </section>
   );
 };

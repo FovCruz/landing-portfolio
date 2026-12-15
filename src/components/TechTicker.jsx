@@ -15,10 +15,10 @@ const TechTicker = () => {
     techTicker.map(([slug, name]) => (
       <li key={`${copy}-${slug}`} className="ticker__item" aria-hidden={copy > 0 ? 'true' : undefined}>
         <div className="group mx-auto flex w-full flex-col items-center gap-3 px-2 py-1">
-          <span className="grid h-14 w-14 place-items-center rounded-full border border-line/10 bg-canvas text-accent/75 transition-[color,border-color] duration-500 group-hover:border-accent/50 group-hover:text-accent">
-            <TechLogo slug={slug} className="h-6 w-6" />
+          <span className="grid h-16 w-16 place-items-center rounded-full border border-line/10 bg-canvas text-accent/75 transition-[color,border-color] duration-500 group-hover:border-accent/50 group-hover:text-accent">
+            <TechLogo slug={slug} className="h-7 w-7" />
           </span>
-          <span className="text-center font-mono text-[0.68rem] font-light tracking-[0.12em] text-muted transition-colors duration-500 group-hover:text-accent">
+          <span className="text-center font-mono text-[0.7rem] font-light tracking-[0.12em] text-muted transition-colors duration-500 group-hover:text-accent">
             {name}
           </span>
         </div>
