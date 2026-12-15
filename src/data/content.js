@@ -52,7 +52,7 @@ const content = {
     },
     "about": [
       {
-        "es": "Soy Ingeniero en Computación e Informática (Duoc UC) con una trayectoria que une dos mundos que rara vez conviven: la operación de servicios críticos —con SLAs, mesas de ayuda, monitoreo 24/7 y equipos en terreno— y la construcción de software y arquitectura cloud de punta a punta.",
+        "es": "Soy Ingeniero en Computación e Informática (Duoc UC) con trayectoria basada en la operación de servicios críticos —con SLAs, mesas de ayuda, monitoreo 24/7 y equipos en terreno— y la construcción de software y arquitectura cloud de punta a punta.",
         "en": "I am a Computer & Information Systems Engineer (Duoc UC) whose path joins two worlds that rarely meet: running critical services —SLAs, service desks, 24/7 monitoring and field teams— and building software and cloud architecture end to end."
       },
       {
@@ -118,14 +118,14 @@ const content = {
       {
         "value": "+9",
         "label": {
-          "es": "años operando servicios y TI",
+          "es": "AÑOS OPERANDO SERVICIOS Y TI",
           "en": "years running services & IT"
         }
       },
       {
         "value": "+30",
         "label": {
-          "es": "proyectos entregados",
+          "es": "PROYECTOS IMPLICADO",
           "en": "projects delivered"
         }
       },
@@ -357,7 +357,19 @@ const content = {
         "GitHub Actions"
       ],
       "links": {
-        "live": "https://krondata.cl"
+        "live": "https://krondata.cl",
+        "repo": "",
+        "case": ""
+      },
+      "image": "projects/krondata-platform-20261215010400.webp",
+      "metrics": [],
+      "duration": {
+        "es": "",
+        "en": ""
+      },
+      "delivered": {
+        "es": "",
+        "en": ""
       }
     },
     {
@@ -418,7 +430,19 @@ const content = {
         "Cron"
       ],
       "links": {
-        "live": "https://krondata.cl/cotizador/"
+        "live": "https://krondata.cl/cotizador/",
+        "repo": "",
+        "case": ""
+      },
+      "image": "projects/ai-quoter-20261215010844.webp",
+      "metrics": [],
+      "duration": {
+        "es": "",
+        "en": ""
+      },
+      "delivered": {
+        "es": "",
+        "en": ""
       }
     },
     {
@@ -507,7 +531,20 @@ const content = {
         "COBOL",
         "PyInstaller (.exe)"
       ],
-      "links": {}
+      "links": {
+        "live": "",
+        "repo": "",
+        "case": ""
+      },
+      "image": "projects/rpa-ocr-uf-20261215011440.webp",
+      "duration": {
+        "es": "",
+        "en": ""
+      },
+      "delivered": {
+        "es": "",
+        "en": ""
+      }
     },
     {
       "id": "sre-observability",
@@ -1776,7 +1813,7 @@ const content = {
     {
       "id": "cloud-arch",
       "type": "cert",
-      "logo": "logos/inst/desafio-latam.png",
+      "logo": "logos/inst/cloud-arch-20261215012410.webp",
       "issuer": "Talento Digital · SENCE",
       "hours": "184 h",
       "description": {
@@ -1800,7 +1837,7 @@ const content = {
     {
       "id": "fullstack-python",
       "type": "cert",
-      "logo": "logos/inst/desafio-latam.png",
+      "logo": "logos/inst/fullstack-python-20261215012449.webp",
       "issuer": "Talento Digital · SENCE",
       "hours": "428 h",
       "description": {
@@ -1824,7 +1861,7 @@ const content = {
     {
       "id": "oracle-one",
       "type": "cert",
-      "logo": "logos/inst/oracle.svg",
+      "logo": "logos/inst/oracle-one-20261215012331.webp",
       "issuer": "Oracle · Alura Latam",
       "hours": "26 h",
       "description": {
@@ -1921,7 +1958,9 @@ const content = {
     ]
   ],
   "i18n": {
-    "es": {},
+    "es": {
+      "projects.lead": "Casos reales y proyectos propios en producción, utilizando diversas tecnologías agrupados por área. Selecciona una categoría y navega por las páginas."
+    },
     "en": {}
   }
 };
