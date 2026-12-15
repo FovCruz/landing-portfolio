@@ -3,6 +3,7 @@ import Swal from 'sweetalert2';
 import App from '../App';
 import AdminBar from './AdminBar';
 import EntityEditor from './EntityEditor';
+import MetricsPanel from './MetricsPanel';
 import { KINDS } from './schemas';
 import { commitFiles, verifyToken, BRANCH, REPO } from './github';
 import { clearFiles, deleteFile, listFiles, putFile } from './fileStore';
@@ -13,6 +14,7 @@ import { ContentProvider, EditorProvider, resolveAsset } from '../context/Conten
 import { defaultContent } from '../data/portfolioData';
 import { applyLabelOverrides, baseLabel } from '../i18n';
 import { getIn, setIn } from '../utils/path';
+import { markAdminDevice } from '../utils/analytics';
 
 /**
  * Modo administrador: el mismo sitio + borrador editable.
@@ -70,7 +72,13 @@ const AdminApp = ({ onLogout }) => {
   const [dialog, setDialog] = useState(null);
   const [busy, setBusy] = useState('');
   const [lastCommit, setLastCommit] = useState(initialDraft.current?.published || null);
+  const [metricsOpen, setMetricsOpen] = useState(false);
   const labelsRef = useRef(defaultContent.i18n);
+
+  /* Este navegador es del administrador: deja de contar en Vercel Analytics y en /api/visit. */
+  useEffect(() => {
+    markAdminDevice();
+  }, []);
 
   /* Marca el documento para estilos de edición. */
   useEffect(() => {
@@ -353,6 +361,9 @@ const AdminApp = ({ onLogout }) => {
     onLogout();
   };
 
+  const requestMetricsToken = useCallback(async () => getToken() || askToken(), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const clearToken = useCallback(() => setToken(''), []);
+
   const schema = dialog && KINDS[dialog.kind];
 
   return (
@@ -362,6 +373,7 @@ const AdminApp = ({ onLogout }) => {
           preview={preview}
           onTogglePreview={() => setPreview((p) => !p)}
           onPublish={publish}
+          onMetrics={() => setMetricsOpen(true)}
           onExport={exportJson}
           onImport={importJson}
           onDiscard={discard}
@@ -373,6 +385,7 @@ const AdminApp = ({ onLogout }) => {
           lastCommit={lastCommit}
         />
         <App />
+        <MetricsPanel isOpen={metricsOpen} onClose={() => setMetricsOpen(false)} requestToken={requestMetricsToken} onUnauthorized={clearToken} />
         {dialog && (
           <EntityEditor
             kind={dialog.kind}

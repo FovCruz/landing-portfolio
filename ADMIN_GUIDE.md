@@ -126,3 +126,96 @@ Cada mensaje del formulario puede llegarte al instante por Telegram. `api/contac
 1. En el nodo Webhook copia la **Production URL** (no la *Test URL*), por ejemplo `https://n8n.tudominio.cl/webhook/portfolio-contacto`.
 2. En Vercel → **Settings → Environment Variables** agrega `N8N_CONTACT_WEBHOOK_URL` con esa URL y, si configuraste Header Auth, `N8N_WEBHOOK_SECRET` con la misma clave.
 3. Haz **Redeploy** y envía un mensaje de prueba desde el sitio. En n8n → *Executions* verás cada llamada; si no llega nada, revisa los logs de la función `api/contact` en Vercel (registra el estado HTTP que devolvió n8n).
+
+## Analítica de visitas (3 capas)
+
+| Capa | Qué mide | Dónde se ve |
+| --- | --- | --- |
+| 1. Vercel Web Analytics (`@vercel/analytics`) | Vistas, visitantes, páginas, países, dispositivos (cifras de Vercel) | Vercel → tu proyecto → **Analytics** |
+| 2. Telemetría propia (`api/visit.js` + Redis/KV) | Detalle por visita: dispositivo, SO y versión, navegador, pantalla, ciudad, origen, UTM, idioma, tema | `/login_admin` → botón **Métricas** |
+| 3. Alerta n8n → Telegram | Un aviso por visitante nuevo, con todo el detalle | Tu chat de Telegram |
+
+Tus propias visitas no cuentan en ninguna capa: mientras tengas sesión en el modo administrador, y para siempre en el navegador donde la iniciaste (marca `kd-no-track` en localStorage; bórrala para volver a contar ese navegador). Tampoco cuentan bots, crawlers, navegadores automatizados ni `npm start`.
+
+### Paso 1: activar Vercel Web Analytics
+
+Vercel → tu proyecto → **Analytics** → **Enable**. No requiere variables; el componente ya está montado en `src/App.js`. Opcional: agrega `REACT_APP_VERCEL_ANALYTICS_URL` con la URL de esa pestaña para que el botón del panel abra directo ahí (si no, abre tu dashboard de Vercel).
+
+### Paso 2: conectar Redis/KV (Vercel Storage)
+
+1. Vercel → tu proyecto → **Storage** → **Create Database** → **Upstash for Redis** (KV) → conéctala al proyecto en todos los entornos.
+2. Vercel agrega solas `KV_REST_API_URL` y `KV_REST_API_TOKEN` (también se aceptan `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`).
+3. **Redeploy**. Sin KV la función sigue funcionando con memoria temporal y el panel lo advierte en amarillo.
+
+Qué se guarda (sin IPs):
+
+- `visits`: vistas totales (continúa el contador antiguo) y `pf:uniques`: visitantes únicos acumulados.
+- `pf:day:AAAA-MM-DD`: vistas, únicos y contactos por día (hora de Chile; se conservan 40 días, el panel muestra 14).
+- `pf:r:*`: rankings de dispositivo, SO, navegador, ciudad, país, origen e idioma. Cuentan **visitantes únicos por día**, no recargas.
+- `pf:recent`: las últimas 25 visitas con sus metadatos.
+- Un visitante se identifica con un hash SHA-256 de IP + navegador + fecha (con sal `VISIT_HASH_SALT`, opcional), que expira a las 24 h. Así se distingue **Nueva visita** de **Regreso hoy** sin guardar la IP.
+- La conversión a contacto suma cada mensaje enviado con éxito desde el formulario.
+
+`GET /api/visit?mode=stats` exige `Authorization: Bearer <token>` con el mismo token de GitHub que usas para publicar: el servidor confirma con GitHub que puede escribir en el repositorio. Si aún no lo pegaste en la sesión, el panel te lo pide.
+
+### Paso 3: alertas de visitas en Telegram
+
+Con `N8N_VISIT_WEBHOOK_URL` configurada, `api/visit.js` avisa **una vez cada 60 minutos por visitante** (recargas y navegación no repiten la alerta), con un límite de 2,5 s y la cabecera `X-Webhook-Secret` si existe `N8N_WEBHOOK_SECRET`:
+
+```json
+{
+  "source": "portfolio-fcruz-visit",
+  "visitorType": "Nueva visita",
+  "location": "🇨🇱 Santiago, RM, Chile",
+  "city": "Santiago",
+  "region": "RM",
+  "country": "Chile",
+  "asn": "",
+  "deviceType": "Teléfono Móvil",
+  "os": "iOS 18.1",
+  "browser": "Safari Mobile 18.1",
+  "model": "",
+  "screen": "390x844",
+  "viewport": "390x664",
+  "dpr": 3,
+  "timezone": "America/Santiago",
+  "referrer": "LinkedIn",
+  "referrerUrl": "https://www.linkedin.com/feed/",
+  "utm": { "source": "", "medium": "", "campaign": "" },
+  "navLang": "es-CL",
+  "lang": "es",
+  "theme": "dark",
+  "timestamp": "2026-12-15T15:55:00-03:00",
+  "timestampText": "15 de diciembre de 2026, 3:55 p. m.",
+  "totalUnique": 142,
+  "totalViews": 318
+}
+```
+
+`visitorType` es `Nueva visita` o `Regreso hoy`. `referrerUrl` va sin parámetros (pueden traer datos personales). `asn` solo se llena si Vercel envía esa cabecera.
+
+Workflow en n8n (igual al de contacto, con otro *Path*, por ejemplo `portfolio-visitas`):
+
+1. **Webhook** `POST`, *Respond: Immediately*, *Header Auth* `X-Webhook-Secret` (si usas secreto).
+2. **Telegram → Send Message**, *Text* en modo expresión:
+
+   ```
+   👀 {{ $json.body.visitorType }} en el portafolio
+   📍 {{ $json.body.location }}
+   📱 {{ $json.body.deviceType }} · {{ $json.body.os }} · {{ $json.body.browser }}
+   🖥️ {{ $json.body.screen }} @{{ $json.body.dpr }}x · {{ $json.body.timezone }}
+   🔗 {{ $json.body.referrer }} {{ $json.body.referrerUrl }}
+   🌐 {{ $json.body.lang.toUpperCase() }} · tema {{ $json.body.theme }} · navegador {{ $json.body.navLang }}
+   🕒 {{ $json.body.timestampText }}
+   📊 Únicos: {{ $json.body.totalUnique }} · Vistas: {{ $json.body.totalViews }}
+   ```
+
+3. Activa el workflow, copia la **Production URL** y agrégala en Vercel como `N8N_VISIT_WEBHOOK_URL` (el secreto `N8N_WEBHOOK_SECRET` es el mismo del contacto). **Redeploy**.
+
+| Variable | Obligatoria | Uso |
+| --- | --- | --- |
+| `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Sí, para datos persistentes | Las crea Vercel Storage al conectar Redis/KV |
+| `N8N_VISIT_WEBHOOK_URL` | No | Alertas de visitas a n8n/Telegram |
+| `N8N_WEBHOOK_SECRET` | No | Cabecera `X-Webhook-Secret` (compartida con el contacto) |
+| `VISIT_HASH_SALT` | No | Sal del hash anónimo de visitante (cualquier texto largo) |
+| `REACT_APP_VERCEL_ANALYTICS_URL` | No | Enlace del botón "Vercel Analytics" del panel |

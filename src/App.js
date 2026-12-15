@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import HomeSection from './components/HomeSection';
 import AboutMeSection from './components/AboutMeSection';
@@ -12,8 +13,9 @@ import BackgroundWrapper from './components/BackgroundWrapper';
 import SocialIcons from './components/SocialIcons';
 import CVViewerModal from './components/cv/CVViewerModal';
 import ZAxisStage from './components/ZAxisStage';
-import { AppProvider } from './context/AppContext';
+import { AppProvider, usePreferences } from './context/AppContext';
 import useAuthorInteractions from './hooks/useAuthorInteractions';
+import { analyticsBeforeSend, scheduleVisit } from './utils/analytics';
 import './i18n';
 
 /**
@@ -26,9 +28,20 @@ const AuthorInteractions = () => {
   return null;
 };
 
+/** Telemetría propia (/api/visit): una vez por carga, en segundo plano, con el idioma y tema activos. */
+const VisitTracker = () => {
+  const { lang, theme } = usePreferences();
+  const prefs = useRef({ lang, theme });
+  prefs.current = { lang, theme };
+  useEffect(() => scheduleVisit(() => prefs.current), []);
+  return null;
+};
+
 const App = () => (
   <AppProvider>
     <AuthorInteractions />
+    <VisitTracker />
+    <Analytics beforeSend={analyticsBeforeSend} />
     <MotionConfig reducedMotion="user">
       <BackgroundWrapper>
         <Navbar />

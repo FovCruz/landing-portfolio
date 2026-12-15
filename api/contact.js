@@ -7,37 +7,15 @@
 //   N8N_CONTACT_WEBHOOK_URL  (opcional) webhook de n8n para avisar por Telegram, etc.
 //   N8N_WEBHOOK_SECRET       (opcional) se envía en la cabecera X-Webhook-Secret al webhook.
 
+import { chileDay, chileTimestamp } from "./_lib/time.js";
+import { recordContact } from "./_lib/store.js";
+
 const DEFAULT_FROM = "Portafolio Fabian Cruz <portafolio@krondata.cl>";
 const DEFAULT_TO = "fov.cruz@gmail.com";
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 const LIMITS = { name: 120, email: 254, message: 5000 };
 const WEBHOOK_TIMEOUT_MS = 3000;
 const SOURCE = "portfolio-fcruz";
-const TIME_ZONE = "America/Santiago";
-
-/** Fecha/hora en Chile: ISO 8601 con desfase real (-03:00 / -04:00) + texto legible para Telegram. */
-const chileTimestamp = (date = new Date()) => {
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat("en-CA", {
-      timeZone: TIME_ZONE,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hourCycle: "h23",
-      timeZoneName: "longOffset",
-    })
-      .formatToParts(date)
-      .map((p) => [p.type, p.value])
-  );
-  const offset = (parts.timeZoneName || "GMT-03:00").replace("GMT", "") || "+00:00";
-  const iso = `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}${offset}`;
-  const display = new Intl.DateTimeFormat("es-CL", { timeZone: TIME_ZONE, dateStyle: "long", timeStyle: "short" }).format(date);
-  return { iso, display };
-};
-
 const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -164,8 +142,8 @@ export default async function handler(req, res) {
     }
 
     const data = await response.json().catch(() => ({}));
-    // Se espera al webhook (con timeout) para que la función no termine antes de enviarlo.
-    await webhook;
+    // Se espera al webhook (con timeout) y al contador de conversión para que la función no termine antes.
+    await Promise.all([webhook, recordContact(chileDay(now))]);
     return res.status(200).json({ ok: true, id: data.id });
   } catch (error) {
     console.error("Error enviando el contacto:", error);

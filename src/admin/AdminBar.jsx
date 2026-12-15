@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LuEye, LuEyeOff, LuFileJson, LuLoader2, LuLogOut, LuMoreHorizontal, LuRotateCcw, LuUpload, LuUploadCloud } from 'react-icons/lu';
+import { LuBarChart3, LuEye, LuEyeOff, LuFileJson, LuLoader2, LuLogOut, LuMoreHorizontal, LuRotateCcw, LuUpload, LuUploadCloud } from 'react-icons/lu';
 
 /**
  * Barra superior discreta del modo administrador (fija, fuera del stage 3D).
@@ -10,7 +10,7 @@ const btn =
   'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[0.68rem] font-light tracking-wide transition-colors disabled:opacity-50';
 const ghost = `${btn} border-line/20 text-ink/80 hover:border-accent/60 hover:text-accent`;
 
-const AdminBar = ({ preview, onTogglePreview, onPublish, onExport, onImport, onDiscard, onLogout, unpublished, pendingFiles, stale, busy, lastCommit }) => {
+const AdminBar = ({ preview, onTogglePreview, onPublish, onMetrics, onExport, onImport, onDiscard, onLogout, unpublished, pendingFiles, stale, busy, lastCommit }) => {
   const { i18n } = useTranslation();
   const [more, setMore] = useState(false);
   const lang = i18n.resolvedLanguage === 'en' ? 'EN' : 'ES';
@@ -76,6 +76,10 @@ const AdminBar = ({ preview, onTogglePreview, onPublish, onExport, onImport, onD
         )}
 
         <div className="ml-auto flex items-center gap-2">
+          <button type="button" className={ghost} onClick={onMetrics} aria-label="Métricas">
+            <LuBarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden md:inline">Métricas</span>
+          </button>
           <button type="button" className={ghost} onClick={onTogglePreview} aria-pressed={preview}>
             {preview ? <LuEyeOff className="h-3.5 w-3.5" aria-hidden="true" /> : <LuEye className="h-3.5 w-3.5" aria-hidden="true" />}
             <span className="hidden sm:inline">{preview ? 'Volver a editar' : 'Previsualizar Cambios'}</span>
