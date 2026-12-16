@@ -144,7 +144,7 @@ const content = {
         }
       }
     ],
-    "photo": "brand/profile.jpg"
+    "photo": "brand/profile-20261216014125.webp"
   },
   "contact": {
     "email": "fov.cruz@gmail.com",
@@ -599,8 +599,7 @@ const content = {
         "PostgreSQL",
         "Telegram Bot API"
       ],
-      "links": {},
-      "image": "projects/illustrations/sre-observability.svg"
+      "links": {}
     },
     {
       "id": "knowledge-base",
@@ -651,8 +650,7 @@ const content = {
         "MySQL/MariaDB",
         "ITIL v4"
       ],
-      "links": {},
-      "image": "projects/illustrations/knowledge-base.svg"
+      "links": {}
     },
     {
       "id": "raffles-saas",
@@ -705,8 +703,7 @@ const content = {
         "Webpay Plus",
         "Docker"
       ],
-      "links": {},
-      "image": "projects/illustrations/raffles-saas.svg"
+      "links": {}
     },
     {
       "id": "atomia",
@@ -751,8 +748,7 @@ const content = {
         "Tailwind CSS",
         "UI/UX"
       ],
-      "links": {},
-      "image": "projects/illustrations/atomia.svg"
+      "links": {}
     },
     {
       "id": "legal-realestate",
@@ -801,8 +797,7 @@ const content = {
         "JavaScript",
         "CSS3"
       ],
-      "links": {},
-      "image": "projects/illustrations/legal-realestate.svg"
+      "links": {}
     },
     {
       "id": "playlist-extractor",
@@ -852,8 +847,7 @@ const content = {
           "en": "Automation"
         }
       ],
-      "links": {},
-      "image": "projects/illustrations/playlist-extractor.svg"
+      "links": {}
     },
     {
       "id": "cnc",
@@ -1792,7 +1786,7 @@ const content = {
     {
       "id": "duoc",
       "type": "degree",
-      "logo": "logos/inst/duoc-uc.svg",
+      "logo": "logos/inst/duoc-20261216164655.webp",
       "issuer": "Duoc UC",
       "hours": {
         "es": "8 semestres",
@@ -1814,15 +1808,12 @@ const content = {
         "es": "Mar. 2019 – Dic. 2023",
         "en": "Mar 2019 – Dec 2023"
       },
-      "verify": null
+      "verify": ""
     },
     {
       "id": "cloud-arch",
       "type": "cert",
-      "logo": "logos/inst/cloud-arch-20261215012410.webp",
-      "imageScale": 1.15,
-      "imageOffsetX": 0,
-      "imageOffsetY": 0,
+      "logo": "logos/inst/cloud-arch-20261216165028.webp",
       "issuer": "Talento Digital · SENCE",
       "hours": "184 h",
       "description": {
@@ -1847,9 +1838,6 @@ const content = {
       "id": "fullstack-python",
       "type": "cert",
       "logo": "logos/inst/fullstack-python-20261215012449.webp",
-      "imageScale": 1.1,
-      "imageOffsetX": 0,
-      "imageOffsetY": 0,
       "issuer": "Talento Digital · SENCE",
       "hours": "428 h",
       "description": {
@@ -1873,7 +1861,7 @@ const content = {
     {
       "id": "oracle-one",
       "type": "cert",
-      "logo": "logos/inst/oracle-one-20261215012331.webp",
+      "logo": "logos/inst/oracle-one-20261216164335.webp",
       "issuer": "Oracle · Alura Latam",
       "hours": "26 h",
       "description": {
