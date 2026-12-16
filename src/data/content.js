@@ -1832,7 +1832,10 @@ const content = {
         "es": "Emitido: 01 Dic. 2025",
         "en": "Issued: Dec 1, 2025"
       },
-      "verify": "https://www.acreditta.com/credential/4d9bf17b-9f7b-42e9-9b7d-dea9ce54d98b?utm_source=copy&resource_type=badge&resource=4d9bf17b-9f7b-42e9-9b7d-dea9ce54d98b"
+      "verify": "https://www.acreditta.com/credential/4d9bf17b-9f7b-42e9-9b7d-dea9ce54d98b?utm_source=copy&resource_type=badge&resource=4d9bf17b-9f7b-42e9-9b7d-dea9ce54d98b",
+      "imageScale": 1.25,
+      "imageOffsetX": 0,
+      "imageOffsetY": 0
     },
     {
       "id": "fullstack-python",
@@ -1856,7 +1859,10 @@ const content = {
         "es": "Emitido: 05 Nov. 2024",
         "en": "Issued: Nov 5, 2024"
       },
-      "verify": "https://www.acreditta.com/credential/57c58860-fd18-46b3-ad55-846a9d29057a?utm_source=copy&resource_type=badge&resource=57c58860-fd18-46b3-ad55-846a9d29057a"
+      "verify": "https://www.acreditta.com/credential/57c58860-fd18-46b3-ad55-846a9d29057a?utm_source=copy&resource_type=badge&resource=57c58860-fd18-46b3-ad55-846a9d29057a",
+      "imageScale": 1.15,
+      "imageOffsetX": 0,
+      "imageOffsetY": 0
     },
     {
       "id": "oracle-one",
