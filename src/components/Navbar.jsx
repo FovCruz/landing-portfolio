@@ -16,6 +16,7 @@ import {
 import { usePreferences } from '../context/AppContext';
 import { FlagCL, FlagUK } from './ui/Flags';
 import BrandLogo from './ui/BrandLogo';
+import { navigateToSection } from '../hooks/useZAxisScroll';
 
 /** Orden del menú = orden de las secciones en la página. */
 export const NAV_ITEMS = [
@@ -142,6 +143,17 @@ const Navbar = () => {
     };
   }, [open]);
 
+  // Menú móvil: cierra, libera cualquier bloqueo de scroll y navega en el cuadro siguiente,
+  // cuando el menú ya empezó a cerrarse (igual en ES y EN: se navega por id, no por texto).
+  const goTo = (event, id) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setOpen(false);
+    document.body.style.removeProperty('overflow');
+    document.documentElement.style.removeProperty('overflow');
+    window.requestAnimationFrame(() => navigateToSection(id));
+  };
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <a
@@ -158,8 +170,8 @@ const Navbar = () => {
       >
         {/* Mismos bordes que las barras laterales fijas (left/right-5 · xl:8): logo sobre la columna de
             iconos izquierda, controles sobre la del correo, y el menú centrado exacto en la página. */}
-        <div className="grid h-[4.5rem] w-full grid-cols-[1fr_auto] items-center gap-4 px-5 xl:grid-cols-[1fr_auto_1fr] xl:px-8">
-          <Brand onClick={() => setOpen(false)} />
+        <div data-header-bar className="grid h-[4.5rem] w-full grid-cols-[1fr_auto] items-center gap-4 px-5 xl:grid-cols-[1fr_auto_1fr] xl:px-8">
+          <Brand onClick={(event) => goTo(event, 'inicio')} />
 
           <ul className="hidden items-center xl:flex">
             {NAV_ITEMS.map(({ id, key, icon: ItemIcon }) => (
@@ -199,10 +211,14 @@ const Navbar = () => {
           {open && (
             <motion.div
               id="mobile-menu"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-line/10 xl:hidden"
+              /* Sin animar `height: 'auto'`: framer-motion mide el layout para esa animación y, al
+                 terminar, restaura el scroll con window.scrollTo(0, y), lo que cancelaba el scroll
+                 suave hacia la sección elegida. Un recorte (clip-path) no necesita medir nada. */
+              initial={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
+              animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+              exit={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="border-t border-line/10 xl:hidden"
             >
               <div className="space-y-5 px-5 py-5 sm:px-8">
                 <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3">
@@ -210,7 +226,7 @@ const Navbar = () => {
                     <li key={id}>
                       <a
                         href={`#${id}`}
-                        onClick={() => setOpen(false)}
+                        onClick={(event) => goTo(event, id)}
                         aria-current={active === id ? 'true' : undefined}
                         className={`flex items-center gap-2.5 border-b border-line/10 py-3 text-sm font-light ${
                           active === id ? 'text-accent' : 'text-accent/70'

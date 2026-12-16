@@ -41,8 +41,10 @@ export const documentTop = (el) => {
   return top;
 };
 
+// Se mide solo la fila fija del navbar (no el menú móvil desplegado, que se está cerrando al navegar).
 // `bottom` incluye el desplazamiento del header cuando la barra de administración está visible.
-const headerOffset = () => document.querySelector('header.fixed')?.getBoundingClientRect().bottom ?? 64;
+const headerOffset = () =>
+  (document.querySelector('[data-header-bar]') || document.querySelector('header.fixed'))?.getBoundingClientRect().bottom ?? 64;
 
 /** Desplaza hasta el punto de foco (progress = 0) de una sección. */
 export const scrollToSection = (id, { smooth = true } = {}) => {
@@ -51,6 +53,16 @@ export const scrollToSection = (id, { smooth = true } = {}) => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const top = id === 'inicio' ? 0 : Math.max(0, documentTop(el) - headerOffset());
   window.scrollTo({ top, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  return true;
+};
+
+/** Navega a una sección: scroll al foco, actualiza el hash y mueve el foco sin un salto extra. */
+export const navigateToSection = (id, { smooth = true } = {}) => {
+  if (!scrollToSection(id, { smooth })) return false;
+  if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`);
+  const target = document.getElementById(id);
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
   return true;
 };
 
@@ -217,12 +229,7 @@ const useZAxisScroll = (stageRef) => {
       const id = decodeURIComponent(link.getAttribute('href').slice(1));
       if (!id || !document.getElementById(id)) return;
       event.preventDefault();
-      scrollToSection(id);
-      if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`);
-      // Accesibilidad: lleva el foco a la sección sin provocar un salto adicional.
-      const target = document.getElementById(id);
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
+      navigateToSection(id);
     };
 
     const onPopState = () => {
