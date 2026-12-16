@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { LuImagePlus, LuSave, LuTrash2 } from 'react-icons/lu';
+import { LuImagePlus, LuRotateCcw, LuSave, LuTrash2 } from 'react-icons/lu';
 import Modal from '../components/ui/Modal';
 import Icon from '../components/ui/Icon';
 import TechLogo from '../components/ui/TechLogo';
+import CertBadge, { FRAMING_LIMITS, framingOf } from '../components/ui/CertBadge';
 import { getIn, setIn } from '../utils/path';
 
 /**
@@ -92,6 +93,10 @@ const EntityEditor = ({ kind, schema, fields, initial, isNew, onSave, onClose, s
         out = setIn(out, f.key, f.type === 'url' && (v === 'https://' || v === 'http://') ? '' : v);
       }
     });
+    if (fields.some((f) => f.type === 'framing')) {
+      const fr = framingOf(out);
+      out = { ...out, imageScale: Math.round(fr.scale * 100) / 100, imageOffsetX: Math.round(fr.offsetX), imageOffsetY: Math.round(fr.offsetY) };
+    }
     const missing = (schema.required || []).filter((k) => isEmpty(getIn(out, k)));
     if (missing.length) {
       const names = missing.map((k) => fields.find((f) => f.key === k)?.label || k);
@@ -266,6 +271,62 @@ const EntityEditor = ({ kind, schema, fields, initial, isNew, onSave, onClose, s
             </div>
           </div>
         );
+      case 'framing': {
+        // Zoom y desplazamiento de la insignia, con vista previa circular en tiempo real.
+        const fr = framingOf(value);
+        const { scale: S, offset: O } = FRAMING_LIMITS;
+        const sliders = [
+          { key: 'imageScale', label: 'Zoom', min: S.min, max: S.max, step: S.step, val: fr.scale, show: `${fr.scale.toFixed(2)}x` },
+          { key: 'imageOffsetX', label: 'Desplazamiento horizontal', min: O.min, max: O.max, step: O.step, val: fr.offsetX, show: `${fr.offsetX > 0 ? '+' : ''}${fr.offsetX}%` },
+          { key: 'imageOffsetY', label: 'Desplazamiento vertical', min: O.min, max: O.max, step: O.step, val: fr.offsetY, show: `${fr.offsetY > 0 ? '+' : ''}${fr.offsetY}%` },
+        ];
+        const img = getIn(value, f.imageKey || 'logo');
+        return (
+          <fieldset>
+            <legend className={labelCls}>{f.label}</legend>
+            <div className="grid items-center gap-6 rounded-xl border border-line/15 p-4 sm:grid-cols-[auto_1fr] sm:p-5">
+              <div className="flex flex-col items-center gap-2">
+                <CertBadge src={img ? asset(img) : ''} alt="" framing={fr} className="h-32 w-32" />
+                <span className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">
+                  {img ? 'Vista previa' : 'Sube un logo para previsualizar'}
+                </span>
+              </div>
+              <div className="space-y-4">
+                {sliders.map((sl) => (
+                  <div key={sl.key}>
+                    <div className="mb-1 flex items-baseline justify-between gap-3">
+                      <label htmlFor={`${id}-${sl.key}`} className="text-xs font-light text-ink">
+                        {sl.label}
+                      </label>
+                      <output htmlFor={`${id}-${sl.key}`} className="font-mono text-xs text-accent">
+                        {sl.show}
+                      </output>
+                    </div>
+                    <input
+                      id={`${id}-${sl.key}`}
+                      type="range"
+                      min={sl.min}
+                      max={sl.max}
+                      step={sl.step}
+                      value={sl.val}
+                      onChange={(e) => set(sl.key, Number(e.target.value))}
+                      className="w-full accent-[rgb(var(--accent))]"
+                    />
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  className="btn-ghost !px-3 !py-1.5 text-xs"
+                  onClick={() => setValue((cur) => ({ ...cur, imageScale: S.default, imageOffsetX: O.default, imageOffsetY: O.default }))}
+                >
+                  <LuRotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  Restablecer
+                </button>
+              </div>
+            </div>
+          </fieldset>
+        );
+      }
       default: {
         const Tag = f.type === 'textarea' ? 'textarea' : 'input';
         return (

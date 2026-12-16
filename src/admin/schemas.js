@@ -123,6 +123,9 @@ export const KINDS = {
       institution: { es: '', en: '' },
       date: { es: '', en: '' },
       verify: '',
+      imageScale: 1,
+      imageOffsetX: 0,
+      imageOffsetY: 0,
     }),
     idFrom: (v) => v.title?.es,
     required: ['title'],
@@ -144,6 +147,7 @@ export const KINDS = {
       { key: 'description', type: 'i18n', label: 'Descripción', multiline: true },
       { key: 'verify', type: 'url', label: 'Enlace de verificación (vacío = "Verificación a solicitud")' },
       { key: 'logo', type: 'image', label: 'Logo de la institución', dir: 'logos/inst', maxSize: 600 },
+      { key: 'imageFraming', type: 'framing', imageKey: 'logo', label: 'Encuadre de la insignia en el círculo' },
     ],
   },
 

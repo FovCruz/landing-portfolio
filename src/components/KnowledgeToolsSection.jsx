@@ -5,6 +5,7 @@ import { LuArrowUpRight, LuChevronLeft, LuChevronRight, LuMail, LuPause, LuPlay 
 import SectionWrapper from './SectionWrapper';
 import Icon from './ui/Icon';
 import TechLogo from './ui/TechLogo';
+import CertBadge, { framingOf } from './ui/CertBadge';
 import TechTicker from './TechTicker';
 import { usePreferences } from '../context/AppContext';
 import { logoFor, pick } from '../data/portfolioData';
@@ -18,31 +19,6 @@ const SHORT_TITLES = {
   backend: { es: 'Back-End & Datos', en: 'Back-End & Data' },
   frontend: { es: 'Front-End', en: 'Front-End' },
   itsm: { es: 'Gestión TI & ITSM', en: 'IT Management & ITSM' },
-};
-
-/**
- * Logo institucional dentro del disco.
- * - Insignias redondas/cuadradas (p. ej. Acreditta): llenan todo el círculo (object-cover).
- * - Logotipos anchos (wordmarks): se escalan al mayor rectángulo inscrito en el círculo,
- *   así quedan lo más grandes posible sin recortarse.
- */
-const InstLogo = ({ src, alt }) => {
-  const [ratio, setRatio] = useState(null);
-  const square = ratio !== null && ratio > 0.8 && ratio < 1.25;
-  // Rectángulo inscrito en un círculo de diámetro 1: ancho = r / sqrt(1 + r²) (r = ancho/alto).
-  const r = ratio && ratio >= 1 ? ratio : 1 / (ratio || 1);
-  const inscribed = Math.round((r / Math.sqrt(1 + r * r)) * 96);
-  const style = square ? undefined : ratio >= 1 ? { width: `${inscribed}%` } : { height: `${inscribed}%` };
-  return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      onLoad={(e) => setRatio(e.currentTarget.naturalWidth / (e.currentTarget.naturalHeight || 1))}
-      style={style}
-      className={square ? 'h-full w-full object-cover' : 'h-auto max-h-full w-auto max-w-full object-contain'}
-    />
-  );
 };
 
 const AUTOPLAY_MS = 6500;
@@ -156,9 +132,7 @@ const SkillsTabs = ({ t, lang }) => {
 /* ------------------------------------------------------------------ */
 const CertSlide = ({ ed, contact, asset, t, lang }) => (
   <div className="grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-12">
-    <div className="mx-auto grid h-32 w-32 shrink-0 place-items-center overflow-hidden rounded-full bg-[#f8f3ec] ring-1 ring-accent/40 ring-offset-4 ring-offset-canvas sm:h-40 sm:w-40">
-      <InstLogo key={ed.logo} src={asset(ed.logo)} alt={pick(ed.issuer, lang)} />
-    </div>
+    <CertBadge src={ed.logo ? asset(ed.logo) : ''} alt={pick(ed.issuer, lang)} framing={framingOf(ed)} />
 
     <div className="text-center md:text-left">
       <p className="font-mono text-[0.64rem] font-light uppercase tracking-[0.24em] text-champagne">

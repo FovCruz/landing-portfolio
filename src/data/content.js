@@ -1820,6 +1820,9 @@ const content = {
       "id": "cloud-arch",
       "type": "cert",
       "logo": "logos/inst/cloud-arch-20261215012410.webp",
+      "imageScale": 1.15,
+      "imageOffsetX": 0,
+      "imageOffsetY": 0,
       "issuer": "Talento Digital · SENCE",
       "hours": "184 h",
       "description": {
@@ -1844,6 +1847,9 @@ const content = {
       "id": "fullstack-python",
       "type": "cert",
       "logo": "logos/inst/fullstack-python-20261215012449.webp",
+      "imageScale": 1.1,
+      "imageOffsetX": 0,
+      "imageOffsetY": 0,
       "issuer": "Talento Digital · SENCE",
       "hours": "428 h",
       "description": {
